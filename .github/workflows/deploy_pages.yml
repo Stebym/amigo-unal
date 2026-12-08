@@ -41,11 +41,15 @@ jobs:
           node tests/test_sia_parser.mjs
           node tests/test_kairos_engine.mjs
 
-      - name: Preparar sitio estático
+      - name: Preparar sitio estático con versionado anti-caché
         run: |
           mkdir -p _site
           cp index.html _site/
           cp -r css js data _site/
+          VER="${GITHUB_SHA::7}"
+          sed -i "s|css/styles.css|css/styles.css?v=${VER}|g" _site/index.html
+          sed -i "s|js/app.js|js/app.js?v=${VER}|g" _site/index.html
+          sed -i "s|from '\./\([^']*\)\.js'|from './\1.js?v=${VER}'|g" _site/js/*.js
 
       - name: Configurar Pages
         uses: actions/configure-pages@v5
