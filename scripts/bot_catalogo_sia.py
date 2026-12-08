@@ -275,8 +275,21 @@ def extract_course_detail(page) -> dict:
 
 def init_sede_medellin(page):
     """Carga el Catálogo SIA y selecciona Pregrado -> 1102 SEDE MEDELLÍN."""
-    page.goto(SIA_URL, wait_until="domcontentloaded", timeout=60000)
-    page.wait_for_selector('select[id$=":soc1::content"]', timeout=45000)
+    resp = page.goto(SIA_URL, wait_until="load", timeout=60000)
+    print(f"[INFO] HTTP status inicial: {resp.status if resp else 'N/A'} | URL: {page.url}")
+    # Oracle ADF ejecuta un loopback redirect en JS que recarga la página con _afrLoop
+    try:
+        page.wait_for_load_state("networkidle", timeout=25000)
+    except Exception:
+        pass
+    try:
+        page.wait_for_selector('select[id$=":soc1::content"]', timeout=45000)
+    except Exception as exc:
+        print(f"[DEBUG] URL actual: {page.url}")
+        print(f"[DEBUG] Título: {page.title()}")
+        snippet = page.evaluate("() => (document.body ? document.body.innerText : '').slice(0, 600)")
+        print(f"[DEBUG] Body snippet: {snippet!r}")
+        raise exc
     wait_adf_sync(page)
 
     # Seleccionar Pregrado (value="0"); manejar quirk inicial si soc9 sigue deshabilitado
@@ -319,7 +332,15 @@ def scrape_sede_medellin(
 
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=headless)
-        context = browser.new_context(viewport={"width": 1366, "height": 900}, locale="es-CO")
+        context = browser.new_context(
+            viewport={"width": 1366, "height": 900},
+            locale="es-CO",
+            user_agent=(
+                "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+                "AppleWebKit/537.36 (KHTML, like Gecko) "
+                "Chrome/131.0.0.0 Safari/537.36"
+            ),
+        )
         page = context.new_page()
 
         print("[INFO] Abriendo Catálogo SIA UNAL (Pregrado -> 1102 SEDE MEDELLÍN)...")
