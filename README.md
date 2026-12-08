@@ -27,11 +27,11 @@ Portal académico abierto, rápido y 100% gratuito para estudiantes de la **Univ
 
 ---
 
-## 🤖 Actualización automática con GitHub Actions
+## 🤖 Actualización del Catálogo SIA y Despliegue con GitHub Actions
 
-- **Workflow `Sync Catalogo SIA Medellin`**: corre automáticamente dos veces al día (06:00 y 18:00 COT) dividiendo las 11 facultades en paralelo y fusionando los resultados en `data/catalogo_medellin.json`.
-- **Modo rápido en inscripciones**: en la pestaña **Actions → Sync Catalogo SIA Medellin → Run workflow**, puedes escribir un código de plan (por ejemplo `3506` para Ingeniería Física) para refrescar cupos en pocos minutos.
-- **Workflow `Publicar Amigo UNAL en GitHub Pages`**: valida los motores JS con pruebas automatizadas y despliega el sitio automáticamente.
+- **Despliegue automático (`Publicar Amigo UNAL en GitHub Pages`)**: cada `git push` a `main` ejecuta las pruebas unitarias (`tests/test_sia_parser.mjs` y `tests/test_kairos_engine.mjs`) y publica automáticamente el sitio en https://stebym.github.io/amigo-unal/.
+- **Actualización de horarios y cupos (`actualizar_catalogo.bat`)**: dado que el WAF CloudFront de `sia.unal.edu.co` bloquea (`HTTP 403`) IPs de datacenters extranjeros (como los runners `ubuntu-latest` de GitHub), puedes refrescar un plan, una facultad o **toda la Sede Medellín (54 pregrados)** con un solo clic ejecutando `actualizar_catalogo.bat` desde Colombia (usa tu Edge local sin descargar navegadores extra y hace `git push` automático para publicar en GitHub Pages).
+- **Opción 100% automatizada en Actions**: el workflow `Sync Catalogo SIA Medellin` también está listo para correr por facultad en paralelo usando un runner `self-hosted` en Colombia.
 
 ---
 

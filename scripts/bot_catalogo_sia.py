@@ -275,8 +275,17 @@ def extract_course_detail(page) -> dict:
 
 def init_sede_medellin(page):
     """Carga el Catálogo SIA y selecciona Pregrado -> 1102 SEDE MEDELLÍN."""
+    # Limpiar cookies evita errorNavegacion.jsf de Oracle ADF al reabrir sesión
+    page.context.clear_cookies()
     resp = page.goto(SIA_URL, wait_until="load", timeout=60000)
-    print(f"[INFO] HTTP status inicial: {resp.status if resp else 'N/A'} | URL: {page.url}")
+    status = resp.status if resp else 0
+    print(f"[INFO] HTTP status inicial: {status} | URL: {page.url}")
+    if status == 403:
+        raise RuntimeError(
+            "El WAF CloudFront de sia.unal.edu.co devolvió HTTP 403 (IP de datacenter/extranjero bloqueada). "
+            "Ejecuta actualizar_catalogo.bat desde tu PC en Colombia (o en un runner self-hosted en Colombia) "
+            "para sincronizar data/catalogo_medellin.json y publicar automáticamente en GitHub Pages."
+        )
     # Oracle ADF ejecuta un loopback redirect en JS que recarga la página con _afrLoop
     try:
         page.wait_for_load_state("networkidle", timeout=25000)
@@ -309,6 +318,7 @@ def scrape_sede_medellin(
     max_courses_per_plan=None,
     merge_existing=True,
     headless=True,
+    channel=None,
 ):
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     catalog_path = DATA_DIR / "catalogo_medellin.json"
@@ -331,7 +341,10 @@ def scrape_sede_medellin(
     discovered_planes = []
 
     with sync_playwright() as p:
-        browser = p.chromium.launch(headless=headless)
+        launch_kwargs = {"headless": headless}
+        if channel:
+            launch_kwargs["channel"] = channel
+        browser = p.chromium.launch(**launch_kwargs)
         context = browser.new_context(
             viewport={"width": 1366, "height": 900},
             locale="es-CO",
@@ -458,6 +471,7 @@ def scrape_sede_medellin(
                             link_el = page.locator(link_sel).first
                             link_el.scroll_into_view_if_needed(timeout=8000)
                             link_el.click()
+                            page.wait_for_selector('span[id$=":t2:w-titulo"]', timeout=25000)
                             wait_adf_sync(page, timeout_ms=30000)
 
                             detail = extract_course_detail(page)
@@ -466,11 +480,17 @@ def scrape_sede_medellin(
                             ]
                             entry["prerrequisitos"] = detail["prerrequisitos"]
                             scraped_detail_this_run.add(code)
+                            open_seats = sum((g.get("cupos") or 0) for g in entry["groups"] if (g.get("cupos") or 0) > 0)
+                            print(
+                                f"     [{row['idx'] + 1}/{len(rows)}] {code} {entry['name'][:40]} -> "
+                                f"{len(entry['groups'])} grupos, {open_seats} cupos, {len(entry['prerrequisitos'])} prereqs"
+                            )
 
                             # Click Volver (returns to pt1:r1:0: with table intact!)
-                            volver = page.locator('div[id$=":cb4"] a.af_button_link').first
+                            volver = page.locator('a.af_button_link:has-text("Volver")').first
                             volver.wait_for(state="visible", timeout=15000)
                             volver.click()
+                            page.wait_for_selector('div[id$=":t4::db"]', timeout=25000)
                             wait_adf_sync(page, timeout_ms=30000)
                         except Exception as inner_exc:
                             print(f"     [WARN] Error en detalle de {code}: {inner_exc}")
@@ -552,6 +572,7 @@ def main():
     parser.add_argument("--max-courses", type=int, default=None, help="Máximo de asignaturas por plan (para pruebas)")
     parser.add_argument("--no-merge", action="store_true", help="Reemplazar catálogo previo en vez de fusionar")
     parser.add_argument("--headed", action="store_true", help="Ejecutar navegador visible")
+    parser.add_argument("--channel", type=str, default=None, help="Navegador local opcional: msedge o chrome")
     args = parser.parse_args()
 
     scrape_sede_medellin(
@@ -561,6 +582,7 @@ def main():
         max_courses_per_plan=args.max_courses,
         merge_existing=not args.no_merge,
         headless=not args.headed,
+        channel=args.channel,
     )
 
 

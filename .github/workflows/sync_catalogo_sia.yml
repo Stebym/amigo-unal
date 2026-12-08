@@ -1,16 +1,23 @@
 # Amigo UNAL · Bot de sincronización del Catálogo SIA (Sede Medellín completa)
-# Extrae horarios, grupos, docentes, prerrequisitos y cupos disponibles
-# ejecutando facultades en paralelo y fusionando los resultados en data/.
+# Nota: AWS CloudFront de sia.unal.edu.co bloquea (HTTP 403) IPs de datacenters de EE. UU.
+# (github-hosted ubuntu-latest). Para automatizarlo en la nube usa un runner `self-hosted`
+# en Colombia, o ejecuta `actualizar_catalogo.bat` desde tu PC (que hace git push y
+# dispara automáticamente `Publicar Amigo UNAL en GitHub Pages`).
 name: Sync Catalogo SIA Medellin
 
 on:
-  schedule:
-    # Dos veces al día (06:00 COT y 18:00 COT)
-    - cron: '0 11,23 * * *'
   workflow_dispatch:
     inputs:
+      runner:
+        description: 'Runner a usar (usa self-hosted en Colombia para evitar bloqueo CloudFront 403 de SIA)'
+        required: true
+        default: 'self-hosted'
+        type: choice
+        options:
+          - self-hosted
+          - ubuntu-latest
       plan_especifico:
-        description: 'Código de plan específico para actualización rápida (ej: 3506). Dejar vacío para TODA la Sede Medellín.'
+        description: 'Código de plan específico (ej: 3506). Vacío = TODA la Sede Medellín.'
         required: false
         default: ''
       facultad_especifica:
@@ -26,10 +33,9 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  # Modo rápido: actualizar un solo plan o facultad puntual (ideal en época de inscripciones)
   sync-rapido:
-    if: github.event_name == 'workflow_dispatch' && (inputs.plan_especifico != '' || inputs.facultad_especifica != '')
-    runs-on: ubuntu-latest
+    if: inputs.plan_especifico != '' || inputs.facultad_especifica != ''
+    runs-on: ${{ inputs.runner }}
     timeout-minutes: 60
     steps:
       - name: Checkout repositorio
@@ -73,10 +79,9 @@ jobs:
             sleep $((i * 10))
           done
 
-  # Modo completo: todas las facultades de Sede Medellín en paralelo (cortés con el servidor SIA)
   sync-facultad:
-    if: github.event_name != 'workflow_dispatch' || (inputs.plan_especifico == '' && inputs.facultad_especifica == '')
-    runs-on: ubuntu-latest
+    if: inputs.plan_especifico == '' && inputs.facultad_especifica == ''
+    runs-on: ${{ inputs.runner }}
     timeout-minutes: 90
     continue-on-error: true
     strategy:
@@ -123,7 +128,7 @@ jobs:
           retention-days: 1
 
   fusionar-y-publicar:
-    if: always() && (github.event_name != 'workflow_dispatch' || (inputs.plan_especifico == '' && inputs.facultad_especifica == ''))
+    if: always() && inputs.plan_especifico == '' && inputs.facultad_especifica == ''
     needs: [sync-facultad]
     runs-on: ubuntu-latest
     steps:
