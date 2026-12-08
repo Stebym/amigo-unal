@@ -937,6 +937,32 @@ table.data-table tbody tr:hover td {
   gap: 2px;
 }
 
+/* Montañita de avance y metas de grado */
+.mountain-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mountain-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.mountain-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.target-box {
+  background-color: var(--papel);
+  border: 1px solid var(--reticula);
+  border-radius: var(--radio-sm);
+  padding: 12px 14px;
+}
+
 /* Modal y notificaciones */
 .modal-backdrop {
   position: fixed;
@@ -1087,7 +1113,7 @@ table.data-table tbody tr:hover td {
 }
 
 @media (max-width: 680px) {
-  .grid-2, .grid-3, .grid-4, .grid-5, .catalog-filters, .steps-list {
+  .grid-2, .grid-3, .grid-4, .grid-5, .catalog-filters, .steps-list, .mountain-stats {
     grid-template-columns: 1fr;
   }
   .sim-row { grid-template-columns: 1fr 1fr; }

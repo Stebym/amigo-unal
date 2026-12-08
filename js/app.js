@@ -71,6 +71,7 @@ class AmigoUnalApp {
       },
       selectedPrereqPlan: null,
       selectedPrereqCode: null,
+      targetGradGrade: 4.0,
     };
 
     this.initTheme();
@@ -180,6 +181,14 @@ class AmigoUnalApp {
   setSimulatorRows(rows, persist = true) {
     this.state.simulatorRows = rows;
     if (persist) saveJson(STORAGE_KEYS.simRows, rows);
+  }
+
+  setTargetGradGrade(val) {
+    const n = Number(val);
+    if (Number.isFinite(n) && n >= 3.0 && n <= 5.0) {
+      this.state.targetGradGrade = n;
+      this.renderActiveTab();
+    }
   }
 
   addSubjectToKairos(course, mergeGroupsIfExists = false, silent = false) {

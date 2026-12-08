@@ -477,3 +477,107 @@ export function simulateSemester(parsedData, hypotheticalCourses) {
     deltaPa: projectedPa - m.pa,
   };
 }
+
+/**
+ * Computes graduation ceilings (max & min achievable PAPA and PA)
+ * given the student's remaining pending credits, accounting for unpassed
+ * failed subjects whose grade gets replaced in PA upon retaking.
+ */
+export function computeGraduationProjections(parsedData, extraCredits = 0) {
+  const m = parsedData.metrics;
+  const pending = Math.max(0, Number(m.totalPendientes || 0)) + Math.max(0, Number(extraCredits || 0));
+
+  // Unpassed failed subjects currently dragging down PA (will be replaced if retaken)
+  let unpassedFailedCredits = 0;
+  let unpassedFailedWeighted = 0;
+  for (const entry of Object.values(m.latestByCode || {})) {
+    if (!entry.passed && Number.isFinite(entry.grade)) {
+      unpassedFailedCredits += entry.credits;
+      unpassedFailedWeighted += entry.grade * entry.credits;
+    }
+  }
+
+  const projectAtGrade = (avgGrade) => {
+    if (pending <= 0) {
+      return { papa: m.papa, pa: m.pa };
+    }
+    // PAPA: all pending credits add to numerator and denominator
+    const papa = (m.papaWeighted + avgGrade * pending) / (m.papaCredits + pending);
+
+    // PA: retaking currently unpassed failed subjects replaces their old failed grade
+    const replacedCredits = Math.min(pending, unpassedFailedCredits);
+    const replacedOldWeighted =
+      unpassedFailedCredits > 0 ? unpassedFailedWeighted * (replacedCredits / unpassedFailedCredits) : 0;
+    const newUniqueCredits = pending - replacedCredits;
+    const paDenom = m.paCredits + newUniqueCredits;
+    const paNum = m.paWeighted - replacedOldWeighted + avgGrade * pending;
+    const pa = paDenom > 0 ? paNum / paDenom : m.pa;
+
+    return { papa, pa };
+  };
+
+  const at50 = projectAtGrade(5.0);
+  const at45 = projectAtGrade(4.5);
+  const at40 = projectAtGrade(4.0);
+  const at35 = projectAtGrade(3.5);
+  const at30 = projectAtGrade(3.0);
+
+  return {
+    pendingCredits: pending,
+    unpassedFailedCredits,
+    maxPapa: at50.papa,
+    minPapa: at30.papa,
+    maxPa: at50.pa,
+    minPa: at30.pa,
+    scenarios: [
+      { label: 'Todo en 5.0 (techo)', grade: 5.0, papa: at50.papa, pa: at50.pa },
+      { label: 'Promedio 4.5', grade: 4.5, papa: at45.papa, pa: at45.pa },
+      { label: 'Promedio 4.0', grade: 4.0, papa: at40.papa, pa: at40.pa },
+      { label: 'Promedio 3.5', grade: 3.5, papa: at35.papa, pa: at35.pa },
+      { label: 'Aprobando en 3.0 (piso)', grade: 3.0, papa: at30.papa, pa: at30.pa },
+    ],
+  };
+}
+
+/**
+ * Computes what average grade is needed across remaining pending credits
+ * to finish with a target PAPA and a target PA.
+ */
+export function computeRequiredAverageForTarget(parsedData, targetGrade) {
+  const m = parsedData.metrics;
+  const target = Number(targetGrade);
+  const pending = Math.max(0, Number(m.totalPendientes || 0));
+
+  if (pending <= 0 || !Number.isFinite(target)) {
+    return { pending: 0, reqForPapa: null, reqForPa: null };
+  }
+
+  // Required avg on pending credits for target PAPA
+  const reqForPapa = (target * (m.papaCredits + pending) - m.papaWeighted) / pending;
+
+  // Required avg on pending credits for target PA (accounting for replaced failed subjects)
+  let unpassedFailedCredits = 0;
+  let unpassedFailedWeighted = 0;
+  for (const entry of Object.values(m.latestByCode || {})) {
+    if (!entry.passed && Number.isFinite(entry.grade)) {
+      unpassedFailedCredits += entry.credits;
+      unpassedFailedWeighted += entry.grade * entry.credits;
+    }
+  }
+  const replacedCredits = Math.min(pending, unpassedFailedCredits);
+  const replacedOldWeighted =
+    unpassedFailedCredits > 0 ? unpassedFailedWeighted * (replacedCredits / unpassedFailedCredits) : 0;
+  const newUniqueCredits = pending - replacedCredits;
+  const paDenom = m.paCredits + newUniqueCredits;
+  const reqForPa = (target * paDenom - (m.paWeighted - replacedOldWeighted)) / pending;
+
+  return {
+    pending,
+    reqForPapa,
+    reqForPa,
+    papaPossible: reqForPapa <= 5.0,
+    paPossible: reqForPa <= 5.0,
+    papaAlreadyMet: reqForPapa <= 3.0,
+    paAlreadyMet: reqForPa <= 3.0,
+  };
+}

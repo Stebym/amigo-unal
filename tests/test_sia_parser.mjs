@@ -1,5 +1,10 @@
 import assert from 'node:assert/strict';
-import { parseSiaHistory, simulateSemester } from '../js/sia-parser.js';
+import {
+  parseSiaHistory,
+  simulateSemester,
+  computeGraduationProjections,
+  computeRequiredAverageForTarget,
+} from '../js/sia-parser.js';
 
 // Synthetic anonymized UNAL Sede Medellín SIA Historia Académica fixture
 const SYNTHETIC_SIA_TEXT = `
@@ -69,4 +74,16 @@ const sim = simulateSemester(parsed, [
 ]);
 assert.ok(sim.projectedPapa > parsed.metrics.papa);
 assert.ok(sim.projectedPa > parsed.metrics.pa);
+
+const proj = computeGraduationProjections(parsed);
+assert.equal(proj.pendingCredits, 147);
+assert.ok(proj.maxPapa > parsed.metrics.papa && proj.maxPapa <= 5.0);
+assert.ok(proj.maxPa > parsed.metrics.pa && proj.maxPa <= 5.0);
+assert.ok(proj.minPapa < proj.maxPapa);
+
+const req = computeRequiredAverageForTarget(parsed, 4.2);
+assert.equal(req.pending, 147);
+assert.ok(req.reqForPapa > 3.0 && req.reqForPapa <= 5.0);
+assert.ok(req.papaPossible);
+console.log('Graduation max PAPA:', proj.maxPapa.toFixed(2), 'max PA:', proj.maxPa.toFixed(2));
 console.log('ALL ANONYMIZED SIA PARSER TESTS PASSED!');
