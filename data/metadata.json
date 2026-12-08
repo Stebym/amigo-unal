@@ -1,0 +1,11 @@
+{
+  "app": "Amigo UNAL",
+  "sede": "1102 SEDE MEDELLÍN",
+  "periodo": "2026-2S",
+  "updated_at": "Catálogo inicial (ejecuta Sync Catálogo SIA en Actions para actualizar todo Sede Medellín)",
+  "source": "https://sia.unal.edu.co/Catalogo/facespublico/public/servicioPublico.jsf?taskflowId=task-flow-AC_CatalogoAsignaturas",
+  "total_courses": 18,
+  "total_groups": 34,
+  "total_open_seats": 392,
+  "scope": "SEED_INICIAL_MEDELLIN"
+}

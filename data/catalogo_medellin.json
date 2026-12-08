@@ -1,0 +1,252 @@
+{
+  "sede": "1102 SEDE MEDELLÍN",
+  "updated_at": "2026-12-07 20:20 COT",
+  "total_courses": 18,
+  "total_groups": 34,
+  "courses": [
+    {
+      "code": "1000004-M",
+      "name": "CÁLCULO DIFERENCIAL",
+      "credits": 4,
+      "tipologia": "FUND. OBLIGATORIA",
+      "sin_programar": false,
+      "facultades": ["3065 FACULTAD DE CIENCIAS", "3068 FACULTAD DE MINAS"],
+      "planes": ["3506", "3507", "3647", "3504", "3520", "3534", "3524", "3538"],
+      "prerrequisitos": [],
+      "groups": [
+        { "id": "1000004-M-G1", "number": "1", "teacher": "DOCENTE ESCUELA DE MATEMÁTICAS", "cupos": 18, "sessions": [{ "day": 0, "start": "08:00", "end": "10:00", "room": "BLOQUE 43 · 101" }, { "day": 2, "start": "08:00", "end": "10:00", "room": "BLOQUE 43 · 101" }] },
+        { "id": "1000004-M-G2", "number": "2", "teacher": "DOCENTE ESCUELA DE MATEMÁTICAS", "cupos": 9, "sessions": [{ "day": 1, "start": "10:00", "end": "12:00", "room": "BLOQUE 41 · 102" }, { "day": 3, "start": "10:00", "end": "12:00", "room": "BLOQUE 41 · 102" }] }
+      ]
+    },
+    {
+      "code": "1000003-M",
+      "name": "ÁLGEBRA LINEAL",
+      "credits": 4,
+      "tipologia": "FUND. OBLIGATORIA",
+      "sin_programar": false,
+      "facultades": ["3065 FACULTAD DE CIENCIAS", "3068 FACULTAD DE MINAS"],
+      "planes": ["3506", "3507", "3647", "3504", "3520", "3534"],
+      "prerrequisitos": [],
+      "groups": [
+        { "id": "1000003-M-G1", "number": "1", "teacher": "DOCENTE ESCUELA DE MATEMÁTICAS", "cupos": 14, "sessions": [{ "day": 1, "start": "08:00", "end": "10:00", "room": "BLOQUE 43 · 204" }, { "day": 3, "start": "08:00", "end": "10:00", "room": "BLOQUE 43 · 204" }] },
+        { "id": "1000003-M-G2", "number": "2", "teacher": "DOCENTE ESCUELA DE MATEMÁTICAS", "cupos": 22, "sessions": [{ "day": 0, "start": "14:00", "end": "16:00", "room": "BLOQUE 43 · 204" }, { "day": 2, "start": "14:00", "end": "16:00", "room": "BLOQUE 43 · 204" }] }
+      ]
+    },
+    {
+      "code": "1000005-M",
+      "name": "CÁLCULO INTEGRAL",
+      "credits": 4,
+      "tipologia": "FUND. OBLIGATORIA",
+      "sin_programar": false,
+      "facultades": ["3065 FACULTAD DE CIENCIAS", "3068 FACULTAD DE MINAS"],
+      "planes": ["3506", "3507", "3647", "3504", "3520", "3534", "3524"],
+      "prerrequisitos": [{ "code": "1000004-M", "name": "CÁLCULO DIFERENCIAL", "tipo": "M" }],
+      "groups": [
+        { "id": "1000005-M-G1", "number": "1", "teacher": "DOCENTE ESCUELA DE MATEMÁTICAS", "cupos": 15, "sessions": [{ "day": 0, "start": "10:00", "end": "12:00", "room": "BLOQUE 43 · 108" }, { "day": 2, "start": "10:00", "end": "12:00", "room": "BLOQUE 43 · 108" }] },
+        { "id": "1000005-M-G2", "number": "2", "teacher": "DOCENTE ESCUELA DE MATEMÁTICAS", "cupos": 6, "sessions": [{ "day": 1, "start": "14:00", "end": "16:00", "room": "BLOQUE 43 · 108" }, { "day": 3, "start": "14:00", "end": "16:00", "room": "BLOQUE 43 · 108" }] }
+      ]
+    },
+    {
+      "code": "1000006-M",
+      "name": "CÁLCULO EN VARIAS VARIABLES",
+      "credits": 4,
+      "tipologia": "FUND. OBLIGATORIA",
+      "sin_programar": false,
+      "facultades": ["3065 FACULTAD DE CIENCIAS", "3068 FACULTAD DE MINAS"],
+      "planes": ["3506", "3507", "3647", "3504", "3520", "3534"],
+      "prerrequisitos": [{ "code": "1000005-M", "name": "CÁLCULO INTEGRAL", "tipo": "M" }, { "code": "1000003-M", "name": "ÁLGEBRA LINEAL", "tipo": "M" }],
+      "groups": [
+        { "id": "1000006-M-G1", "number": "1", "teacher": "DOCENTE ESCUELA DE MATEMÁTICAS", "cupos": 12, "sessions": [{ "day": 0, "start": "06:00", "end": "08:00", "room": "BLOQUE 43 · 103" }, { "day": 2, "start": "06:00", "end": "08:00", "room": "BLOQUE 43 · 103" }] },
+        { "id": "1000006-M-G2", "number": "2", "teacher": "DOCENTE ESCUELA DE MATEMÁTICAS", "cupos": 19, "sessions": [{ "day": 1, "start": "10:00", "end": "12:00", "room": "BLOQUE 43 · 103" }, { "day": 3, "start": "10:00", "end": "12:00", "room": "BLOQUE 43 · 103" }] }
+      ]
+    },
+    {
+      "code": "1000007-M",
+      "name": "ECUACIONES DIFERENCIALES",
+      "credits": 4,
+      "tipologia": "FUND. OBLIGATORIA",
+      "sin_programar": false,
+      "facultades": ["3065 FACULTAD DE CIENCIAS", "3068 FACULTAD DE MINAS"],
+      "planes": ["3506", "3507", "3647", "3520", "3534"],
+      "prerrequisitos": [{ "code": "1000005-M", "name": "CÁLCULO INTEGRAL", "tipo": "M" }],
+      "groups": [
+        { "id": "1000007-M-G1", "number": "1", "teacher": "DOCENTE ESCUELA DE MATEMÁTICAS", "cupos": 11, "sessions": [{ "day": 0, "start": "12:00", "end": "14:00", "room": "BLOQUE 43 · 205" }, { "day": 2, "start": "12:00", "end": "14:00", "room": "BLOQUE 43 · 205" }] },
+        { "id": "1000007-M-G2", "number": "2", "teacher": "DOCENTE ESCUELA DE MATEMÁTICAS", "cupos": 0, "sessions": [{ "day": 1, "start": "08:00", "end": "10:00", "room": "BLOQUE 43 · 205" }, { "day": 3, "start": "08:00", "end": "10:00", "room": "BLOQUE 43 · 205" }] }
+      ]
+    },
+    {
+      "code": "1000019-M",
+      "name": "FÍSICA MECÁNICA",
+      "credits": 4,
+      "tipologia": "FUND. OBLIGATORIA",
+      "sin_programar": false,
+      "facultades": ["3065 FACULTAD DE CIENCIAS", "3068 FACULTAD DE MINAS"],
+      "planes": ["3506", "3505", "3520", "3534", "3524", "3538"],
+      "prerrequisitos": [{ "code": "1000004-M", "name": "CÁLCULO DIFERENCIAL", "tipo": "M" }],
+      "groups": [
+        { "id": "1000019-M-G1", "number": "1", "teacher": "ESCUELA DE FÍSICA", "cupos": 16, "sessions": [{ "day": 1, "start": "06:00", "end": "08:00", "room": "BLOQUE 21 · 21-407" }, { "day": 3, "start": "06:00", "end": "08:00", "room": "BLOQUE 21 · 21-407" }] },
+        { "id": "1000019-M-G2", "number": "2", "teacher": "ESCUELA DE FÍSICA", "cupos": 10, "sessions": [{ "day": 0, "start": "10:00", "end": "12:00", "room": "BLOQUE 21 · 21-403" }, { "day": 2, "start": "10:00", "end": "12:00", "room": "BLOQUE 21 · 21-403" }] }
+      ]
+    },
+    {
+      "code": "1000017-M",
+      "name": "FÍSICA DE ELECTRICIDAD Y MAGNETISMO",
+      "credits": 4,
+      "tipologia": "FUND. OBLIGATORIA",
+      "sin_programar": false,
+      "facultades": ["3065 FACULTAD DE CIENCIAS", "3068 FACULTAD DE MINAS"],
+      "planes": ["3506", "3520", "3534", "3521", "3535"],
+      "prerrequisitos": [{ "code": "1000019-M", "name": "FÍSICA MECÁNICA", "tipo": "M" }, { "code": "1000005-M", "name": "CÁLCULO INTEGRAL", "tipo": "M" }],
+      "groups": [
+        { "id": "1000017-M-G1", "number": "1", "teacher": "ESCUELA DE FÍSICA", "cupos": 14, "sessions": [{ "day": 1, "start": "10:00", "end": "12:00", "room": "BLOQUE 21 · 21-304" }, { "day": 3, "start": "10:00", "end": "12:00", "room": "BLOQUE 21 · 21-304" }] },
+        { "id": "1000017-M-G2", "number": "2", "teacher": "ESCUELA DE FÍSICA", "cupos": 7, "sessions": [{ "day": 0, "start": "16:00", "end": "18:00", "room": "BLOQUE 21 · 21-304" }, { "day": 2, "start": "16:00", "end": "18:00", "room": "BLOQUE 21 · 21-304" }] }
+      ]
+    },
+    {
+      "code": "1000020-M",
+      "name": "FÍSICA DE OSCILACIONES, ONDAS Y ÓPTICA",
+      "credits": 4,
+      "tipologia": "FUND. OBLIGATORIA",
+      "sin_programar": false,
+      "facultades": ["3065 FACULTAD DE CIENCIAS"],
+      "planes": ["3506"],
+      "prerrequisitos": [{ "code": "1000017-M", "name": "FÍSICA DE ELECTRICIDAD Y MAGNETISMO", "tipo": "M" }, { "code": "1000007-M", "name": "ECUACIONES DIFERENCIALES", "tipo": "M" }],
+      "groups": [
+        { "id": "1000020-M-G1", "number": "1", "teacher": "ESCUELA DE FÍSICA", "cupos": 12, "sessions": [{ "day": 0, "start": "08:00", "end": "10:00", "room": "BLOQUE 21 · 21-301" }, { "day": 2, "start": "08:00", "end": "10:00", "room": "BLOQUE 21 · 21-301" }] }
+      ]
+    },
+    {
+      "code": "1000018-M",
+      "name": "FÍSICA MODERNA",
+      "credits": 3,
+      "tipologia": "FUND. OBLIGATORIA",
+      "sin_programar": false,
+      "facultades": ["3065 FACULTAD DE CIENCIAS"],
+      "planes": ["3506"],
+      "prerrequisitos": [{ "code": "1000020-M", "name": "FÍSICA DE OSCILACIONES, ONDAS Y ÓPTICA", "tipo": "M" }],
+      "groups": [
+        { "id": "1000018-M-G1", "number": "1", "teacher": "SAMUEL HUERTAS ROJAS", "cupos": 8, "sessions": [{ "day": 1, "start": "06:00", "end": "08:00", "room": "BLOQUE 21 · 21-407" }, { "day": 3, "start": "06:00", "end": "08:00", "room": "BLOQUE 21 · 21-407" }] },
+        { "id": "1000018-M-G2", "number": "2", "teacher": "ALEX ARBEY LOPERA SEPULVEDA", "cupos": 11, "sessions": [{ "day": 0, "start": "14:00", "end": "16:00", "room": "BLOQUE 21 · 21-407" }, { "day": 2, "start": "14:00", "end": "16:00", "room": "BLOQUE 21 · 21-407" }] }
+      ]
+    },
+    {
+      "code": "3006851",
+      "name": "INTRODUCCIÓN A LA INGENIERÍA FÍSICA",
+      "credits": 1,
+      "tipologia": "DISCIPLINAR OBLIGATORIA",
+      "sin_programar": false,
+      "facultades": ["3065 FACULTAD DE CIENCIAS"],
+      "planes": ["3506"],
+      "prerrequisitos": [],
+      "groups": [
+        { "id": "3006851-G1", "number": "1", "teacher": "ESCUELA DE FÍSICA", "cupos": 25, "sessions": [{ "day": 4, "start": "08:00", "end": "10:00", "room": "BLOQUE 21 · 21-201" }] }
+      ]
+    },
+    {
+      "code": "3006872",
+      "name": "TALLER I (DIBUJO PARA INGENIERÍA)",
+      "credits": 5,
+      "tipologia": "DISCIPLINAR OBLIGATORIA",
+      "sin_programar": false,
+      "facultades": ["3065 FACULTAD DE CIENCIAS"],
+      "planes": ["3506"],
+      "prerrequisitos": [{ "code": "3006851", "name": "INTRODUCCIÓN A LA INGENIERÍA FÍSICA", "tipo": "M" }],
+      "groups": [
+        { "id": "3006872-G1", "number": "1", "teacher": "ESCUELA DE FÍSICA", "cupos": 12, "sessions": [{ "day": 0, "start": "10:00", "end": "12:00", "room": "BLOQUE 21 · LAB" }, { "day": 2, "start": "10:00", "end": "12:00", "room": "BLOQUE 21 · LAB" }] }
+      ]
+    },
+    {
+      "code": "3006873",
+      "name": "TALLER II (DISEÑO MECÁNICO)",
+      "credits": 5,
+      "tipologia": "DISCIPLINAR OBLIGATORIA",
+      "sin_programar": false,
+      "facultades": ["3065 FACULTAD DE CIENCIAS"],
+      "planes": ["3506"],
+      "prerrequisitos": [{ "code": "3006872", "name": "TALLER I", "tipo": "M" }, { "code": "1000019-M", "name": "FÍSICA MECÁNICA", "tipo": "M" }],
+      "groups": [
+        { "id": "3006873-G1", "number": "1", "teacher": "ESCUELA DE FÍSICA", "cupos": 10, "sessions": [{ "day": 1, "start": "14:00", "end": "17:00", "room": "BLOQUE 21 · TALLER" }, { "day": 3, "start": "14:00", "end": "16:00", "room": "BLOQUE 21 · TALLER" }] }
+      ]
+    },
+    {
+      "code": "3006874",
+      "name": "TALLER III (CIRCUITOS Y DISPOSITIVOS ELECTROMAGNÉTICOS)",
+      "credits": 5,
+      "tipologia": "DISCIPLINAR OBLIGATORIA",
+      "sin_programar": false,
+      "facultades": ["3065 FACULTAD DE CIENCIAS"],
+      "planes": ["3506"],
+      "prerrequisitos": [{ "code": "3006873", "name": "TALLER II", "tipo": "M" }, { "code": "1000017-M", "name": "FÍSICA DE ELECTRICIDAD Y MAGNETISMO", "tipo": "M" }],
+      "groups": [
+        { "id": "3006874-G1", "number": "1", "teacher": "ESCUELA DE FÍSICA", "cupos": 15, "sessions": [{ "day": 0, "start": "14:00", "end": "17:00", "room": "BLOQUE 21 · LAB" }, { "day": 2, "start": "14:00", "end": "16:00", "room": "BLOQUE 21 · LAB" }] }
+      ]
+    },
+    {
+      "code": "3006875",
+      "name": "TALLER IV (ELECTRÓNICA ANÁLOGA)",
+      "credits": 5,
+      "tipologia": "DISCIPLINAR OBLIGATORIA",
+      "sin_programar": false,
+      "facultades": ["3065 FACULTAD DE CIENCIAS"],
+      "planes": ["3506"],
+      "prerrequisitos": [{ "code": "3006874", "name": "TALLER III", "tipo": "M" }],
+      "groups": [
+        { "id": "3006875-G1", "number": "1", "teacher": "ESCUELA DE FÍSICA", "cupos": 9, "sessions": [{ "day": 1, "start": "08:00", "end": "11:00", "room": "BLOQUE 21 · LAB" }, { "day": 3, "start": "08:00", "end": "10:00", "room": "BLOQUE 21 · LAB" }] }
+      ]
+    },
+    {
+      "code": "3006876",
+      "name": "TALLER V - ELECTRÓNICA DIGITAL Y MICROCONTROLADORES",
+      "credits": 5,
+      "tipologia": "DISCIPLINAR OBLIGATORIA",
+      "sin_programar": false,
+      "facultades": ["3065 FACULTAD DE CIENCIAS"],
+      "planes": ["3506"],
+      "prerrequisitos": [{ "code": "3006875", "name": "TALLER IV", "tipo": "M" }],
+      "groups": [
+        { "id": "3006876-G1", "number": "1", "teacher": "ESCUELA DE FÍSICA", "cupos": 14, "sessions": [{ "day": 0, "start": "08:00", "end": "11:00", "room": "BLOQUE 21 · LAB DIGITAL" }, { "day": 2, "start": "08:00", "end": "10:00", "room": "BLOQUE 21 · LAB DIGITAL" }] },
+        { "id": "3006876-G2", "number": "2", "teacher": "ESCUELA DE FÍSICA", "cupos": 5, "sessions": [{ "day": 1, "start": "14:00", "end": "17:00", "room": "BLOQUE 21 · LAB DIGITAL" }, { "day": 3, "start": "14:00", "end": "16:00", "room": "BLOQUE 21 · LAB DIGITAL" }] }
+      ]
+    },
+    {
+      "code": "3006877",
+      "name": "TALLER VI (INSTRUMENTACIÓN Y CONTROL)",
+      "credits": 5,
+      "tipologia": "DISCIPLINAR OBLIGATORIA",
+      "sin_programar": false,
+      "facultades": ["3065 FACULTAD DE CIENCIAS"],
+      "planes": ["3506"],
+      "prerrequisitos": [{ "code": "3006876", "name": "TALLER V", "tipo": "M" }],
+      "groups": [
+        { "id": "3006877-G1", "number": "1", "teacher": "ESCUELA DE FÍSICA", "cupos": 16, "sessions": [{ "day": 1, "start": "10:00", "end": "13:00", "room": "BLOQUE 21 · LAB CONTROL" }, { "day": 3, "start": "10:00", "end": "12:00", "room": "BLOQUE 21 · LAB CONTROL" }] },
+        { "id": "3006877-G2", "number": "2", "teacher": "ESCUELA DE FÍSICA", "cupos": 8, "sessions": [{ "day": 0, "start": "16:00", "end": "19:00", "room": "BLOQUE 21 · LAB CONTROL" }, { "day": 4, "start": "14:00", "end": "16:00", "room": "BLOQUE 21 · LAB CONTROL" }] }
+      ]
+    },
+    {
+      "code": "3006845",
+      "name": "FUNDAMENTOS DE INGENIERÍA DE MATERIALES",
+      "credits": 3,
+      "tipologia": "DISCIPLINAR OBLIGATORIA",
+      "sin_programar": false,
+      "facultades": ["3065 FACULTAD DE CIENCIAS"],
+      "planes": ["3506"],
+      "prerrequisitos": [{ "code": "1000018-M", "name": "FÍSICA MODERNA", "tipo": "E" }],
+      "groups": [
+        { "id": "3006845-G1", "number": "1", "teacher": "ESCUELA DE FÍSICA", "cupos": 13, "sessions": [{ "day": 0, "start": "12:00", "end": "14:00", "room": "BLOQUE 21 · 21-208" }, { "day": 2, "start": "12:00", "end": "14:00", "room": "BLOQUE 21 · 21-208" }] }
+      ]
+    },
+    {
+      "code": "3009661",
+      "name": "INSTRUMENTACIÓN VIRTUAL",
+      "credits": 4,
+      "tipologia": "DISCIPLINAR OPTATIVA",
+      "sin_programar": false,
+      "facultades": ["3065 FACULTAD DE CIENCIAS"],
+      "planes": ["3506"],
+      "prerrequisitos": [{ "code": "3006875", "name": "TALLER IV", "tipo": "M" }],
+      "groups": [
+        { "id": "3009661-G1", "number": "1", "teacher": "ESCUELA DE FÍSICA", "cupos": 11, "sessions": [{ "day": 2, "start": "16:00", "end": "18:00", "room": "BLOQUE 21 · LAB" }, { "day": 4, "start": "10:00", "end": "12:00", "room": "BLOQUE 21 · LAB" }] }
+      ]
+    }
+  ]
+}

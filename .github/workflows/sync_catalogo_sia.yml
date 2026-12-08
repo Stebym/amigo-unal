@@ -1,0 +1,163 @@
+# Amigo UNAL · Bot de sincronización del Catálogo SIA (Sede Medellín completa)
+# Extrae horarios, grupos, docentes, prerrequisitos y cupos disponibles
+# ejecutando facultades en paralelo y fusionando los resultados en data/.
+name: Sync Catalogo SIA Medellin
+
+on:
+  schedule:
+    # Dos veces al día (06:00 COT y 18:00 COT)
+    - cron: '0 11,23 * * *'
+  workflow_dispatch:
+    inputs:
+      plan_especifico:
+        description: 'Código de plan específico para actualización rápida (ej: 3506). Dejar vacío para TODA la Sede Medellín.'
+        required: false
+        default: ''
+      facultad_especifica:
+        description: 'Código o nombre de facultad (ej: 3065). Solo si plan_especifico está vacío.'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+concurrency:
+  group: 'sync-catalogo-sia'
+  cancel-in-progress: false
+
+jobs:
+  # Modo rápido: actualizar un solo plan o facultad puntual (ideal en época de inscripciones)
+  sync-rapido:
+    if: github.event_name == 'workflow_dispatch' && (inputs.plan_especifico != '' || inputs.facultad_especifica != '')
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout repositorio
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Instalar dependencias y Chromium
+        run: |
+          pip install -r requirements.txt
+          playwright install chromium
+
+      - name: Ejecutar scraper SIA puntual
+        env:
+          PLAN: ${{ inputs.plan_especifico }}
+          FACULTAD: ${{ inputs.facultad_especifica }}
+        run: |
+          if [ -n "$PLAN" ]; then
+            python scripts/bot_catalogo_sia.py --plan "$PLAN"
+          else
+            python scripts/bot_catalogo_sia.py --facultad "$FACULTAD"
+          fi
+
+      - name: Guardar cambios en main
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/catalogo_medellin.json data/planes_medellin.json data/metadata.json
+          if git diff --staged --quiet; then
+            echo "Sin cambios en el catálogo."
+            exit 0
+          fi
+          git commit -m "SIA Sync puntual [$(date -u '+%Y-%m-%d %H:%M UTC')]"
+          for i in 1 2 3 4 5; do
+            git pull --rebase origin main && git push origin main && exit 0
+            sleep $((i * 10))
+          done
+
+  # Modo completo: todas las facultades de Sede Medellín en paralelo (cortés con el servidor SIA)
+  sync-facultad:
+    if: github.event_name != 'workflow_dispatch' || (inputs.plan_especifico == '' && inputs.facultad_especifica == '')
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    continue-on-error: true
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        facultad:
+          - { id: '3064', label: '3064 FACULTAD DE ARQUITECTURA' }
+          - { id: '3065', label: '3065 FACULTAD DE CIENCIAS' }
+          - { id: '3442', label: '3442 FACULTAD DE CIENCIAS AGRARIAS' }
+          - { id: '3066', label: '3066 FACULTAD DE CIENCIAS AGROPECUARIAS' }
+          - { id: '3516', label: '3516 FACULTAD DE CIENCIAS DE LA VIDA' }
+          - { id: '3067', label: '3067 FACULTAD DE CIENCIAS HUMANAS Y ECONÓMICAS' }
+          - { id: '3068', label: '3068 FACULTAD DE MINAS' }
+          - { id: '3050', label: '3050 FACULTAD PAET BOG-MED CIENCIAS' }
+          - { id: '3054', label: '3054 FACULTAD PAET BOG-MED ENFERMERIA' }
+          - { id: '3056', label: '3056 FACULTAD PAET BOG-MED MEDICINA' }
+          - { id: '3SEDE', label: '3 SEDE MEDELLÍN' }
+    steps:
+      - name: Checkout repositorio
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Instalar dependencias y Chromium
+        run: |
+          pip install -r requirements.txt
+          playwright install chromium
+
+      - name: Extraer facultad ${{ matrix.facultad.label }}
+        run: |
+          python scripts/bot_catalogo_sia.py --facultad "${{ matrix.facultad.label }}" --no-merge
+
+      - name: Subir shard de facultad
+        uses: actions/upload-artifact@v4
+        with:
+          name: shard-${{ matrix.facultad.id }}
+          path: data/catalogo_medellin.json
+          retention-days: 1
+
+  fusionar-y-publicar:
+    if: always() && (github.event_name != 'workflow_dispatch' || (inputs.plan_especifico == '' && inputs.facultad_especifica == ''))
+    needs: [sync-facultad]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repositorio
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Descargar shards de facultades
+        uses: actions/download-artifact@v4
+        with:
+          path: shards
+          pattern: shard-*
+
+      - name: Fusionar catálogo completo de Sede Medellín
+        run: |
+          python scripts/merge_catalogs.py "shards/**/catalogo_medellin.json"
+
+      - name: Guardar catálogo actualizado en main
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/catalogo_medellin.json data/metadata.json
+          if git diff --staged --quiet; then
+            echo "Sin cambios nuevos en el catálogo."
+            exit 0
+          fi
+          git commit -m "Catálogo SIA Sede Medellín actualizado [$(date -u '+%Y-%m-%d %H:%M UTC')]"
+          for i in 1 2 3 4 5; do
+            git pull --rebase origin main && git push origin main && exit 0
+            sleep $((i * 10))
+          done

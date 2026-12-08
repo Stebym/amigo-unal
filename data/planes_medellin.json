@@ -1,0 +1,71 @@
+{
+  "sede": "1102 SEDE MEDELLÍN",
+  "nivel": "Pregrado",
+  "total_facultades": 11,
+  "total_planes": 54,
+  "planes": [
+    { "facultad": "3064 FACULTAD DE ARQUITECTURA", "facultad_idx": "0", "codigo": "3501", "nombre": "ARQUITECTURA", "plan_idx": "0" },
+    { "facultad": "3064 FACULTAD DE ARQUITECTURA", "facultad_idx": "0", "codigo": "3502", "nombre": "ARTES PLÁSTICAS", "plan_idx": "1" },
+    { "facultad": "3064 FACULTAD DE ARQUITECTURA", "facultad_idx": "0", "codigo": "3503", "nombre": "CONSTRUCCIÓN", "plan_idx": "2" },
+
+    { "facultad": "3065 FACULTAD DE CIENCIAS", "facultad_idx": "1", "codigo": "3647", "nombre": "CIENCIAS DE LA COMPUTACIÓN", "plan_idx": "0" },
+    { "facultad": "3065 FACULTAD DE CIENCIAS", "facultad_idx": "1", "codigo": "3504", "nombre": "ESTADÍSTICA", "plan_idx": "1" },
+    { "facultad": "3065 FACULTAD DE CIENCIAS", "facultad_idx": "1", "codigo": "3505", "nombre": "INGENIERÍA BIOLÓGICA", "plan_idx": "2" },
+    { "facultad": "3065 FACULTAD DE CIENCIAS", "facultad_idx": "1", "codigo": "3506", "nombre": "INGENIERÍA FÍSICA", "plan_idx": "3" },
+    { "facultad": "3065 FACULTAD DE CIENCIAS", "facultad_idx": "1", "codigo": "3507", "nombre": "MATEMÁTICAS", "plan_idx": "4" },
+    { "facultad": "3065 FACULTAD DE CIENCIAS", "facultad_idx": "1", "codigo": "3705", "nombre": "QUÍMICA", "plan_idx": "5" },
+
+    { "facultad": "3442 FACULTAD DE CIENCIAS AGRARIAS", "facultad_idx": "2", "codigo": "3508", "nombre": "INGENIERÍA AGRÍCOLA", "plan_idx": "0" },
+    { "facultad": "3442 FACULTAD DE CIENCIAS AGRARIAS", "facultad_idx": "2", "codigo": "3509", "nombre": "INGENIERÍA AGRONÓMICA", "plan_idx": "1" },
+    { "facultad": "3442 FACULTAD DE CIENCIAS AGRARIAS", "facultad_idx": "2", "codigo": "3510", "nombre": "INGENIERÍA FORESTAL", "plan_idx": "2" },
+    { "facultad": "3442 FACULTAD DE CIENCIAS AGRARIAS", "facultad_idx": "2", "codigo": "3511", "nombre": "ZOOTECNIA", "plan_idx": "3" },
+
+    { "facultad": "3066 FACULTAD DE CIENCIAS AGROPECUARIAS", "facultad_idx": "3", "codigo": "3508", "nombre": "INGENIERÍA AGRÍCOLA", "plan_idx": "0" },
+    { "facultad": "3066 FACULTAD DE CIENCIAS AGROPECUARIAS", "facultad_idx": "3", "codigo": "3509", "nombre": "INGENIERÍA AGRONÓMICA", "plan_idx": "1" },
+    { "facultad": "3066 FACULTAD DE CIENCIAS AGROPECUARIAS", "facultad_idx": "3", "codigo": "3510", "nombre": "INGENIERÍA FORESTAL", "plan_idx": "2" },
+    { "facultad": "3066 FACULTAD DE CIENCIAS AGROPECUARIAS", "facultad_idx": "3", "codigo": "M364", "nombre": "INGENIERÍA FORESTAL - ADMISIÓN POR ÁREAS - SEDE MEDELLÍN", "plan_idx": "3" },
+    { "facultad": "3066 FACULTAD DE CIENCIAS AGROPECUARIAS", "facultad_idx": "3", "codigo": "3526", "nombre": "TECNOLOGÍA FORESTAL", "plan_idx": "4" },
+    { "facultad": "3066 FACULTAD DE CIENCIAS AGROPECUARIAS", "facultad_idx": "3", "codigo": "3511", "nombre": "ZOOTECNIA", "plan_idx": "5" },
+
+    { "facultad": "3516 FACULTAD DE CIENCIAS DE LA VIDA", "facultad_idx": "4", "codigo": "3706", "nombre": "FARMACIA", "plan_idx": "0" },
+
+    { "facultad": "3067 FACULTAD DE CIENCIAS HUMANAS Y ECONÓMICAS", "facultad_idx": "5", "codigo": "3512", "nombre": "CIENCIA POLÍTICA", "plan_idx": "0" },
+    { "facultad": "3067 FACULTAD DE CIENCIAS HUMANAS Y ECONÓMICAS", "facultad_idx": "5", "codigo": "3513", "nombre": "ECONOMÍA", "plan_idx": "1" },
+    { "facultad": "3067 FACULTAD DE CIENCIAS HUMANAS Y ECONÓMICAS", "facultad_idx": "5", "codigo": "3514", "nombre": "HISTORIA", "plan_idx": "2" },
+
+    { "facultad": "3068 FACULTAD DE MINAS", "facultad_idx": "6", "codigo": "3515", "nombre": "INGENIERÍA ADMINISTRATIVA", "plan_idx": "0" },
+    { "facultad": "3068 FACULTAD DE MINAS", "facultad_idx": "6", "codigo": "3528", "nombre": "INGENIERÍA ADMINISTRATIVA (2023+)", "plan_idx": "1" },
+    { "facultad": "3068 FACULTAD DE MINAS", "facultad_idx": "6", "codigo": "3527", "nombre": "INGENIERÍA AMBIENTAL", "plan_idx": "2" },
+    { "facultad": "3068 FACULTAD DE MINAS", "facultad_idx": "6", "codigo": "3529", "nombre": "INGENIERÍA AMBIENTAL (2023+)", "plan_idx": "3" },
+    { "facultad": "3068 FACULTAD DE MINAS", "facultad_idx": "6", "codigo": "3516", "nombre": "INGENIERÍA CIVIL", "plan_idx": "4" },
+    { "facultad": "3068 FACULTAD DE MINAS", "facultad_idx": "6", "codigo": "3530", "nombre": "INGENIERÍA CIVIL (2023+)", "plan_idx": "5" },
+    { "facultad": "3068 FACULTAD DE MINAS", "facultad_idx": "6", "codigo": "3517", "nombre": "INGENIERÍA DE CONTROL", "plan_idx": "6" },
+    { "facultad": "3068 FACULTAD DE MINAS", "facultad_idx": "6", "codigo": "3531", "nombre": "INGENIERÍA DE CONTROL (2023+)", "plan_idx": "7" },
+    { "facultad": "3068 FACULTAD DE MINAS", "facultad_idx": "6", "codigo": "3518", "nombre": "INGENIERÍA DE MINAS Y METALURGIA", "plan_idx": "8" },
+    { "facultad": "3068 FACULTAD DE MINAS", "facultad_idx": "6", "codigo": "3532", "nombre": "INGENIERÍA DE MINAS Y METALURGIA (2023+)", "plan_idx": "9" },
+    { "facultad": "3068 FACULTAD DE MINAS", "facultad_idx": "6", "codigo": "3519", "nombre": "INGENIERÍA DE PETRÓLEOS", "plan_idx": "10" },
+    { "facultad": "3068 FACULTAD DE MINAS", "facultad_idx": "6", "codigo": "3533", "nombre": "INGENIERÍA DE PETRÓLEOS (2023+)", "plan_idx": "11" },
+    { "facultad": "3068 FACULTAD DE MINAS", "facultad_idx": "6", "codigo": "3520", "nombre": "INGENIERÍA DE SISTEMAS E INFORMÁTICA", "plan_idx": "12" },
+    { "facultad": "3068 FACULTAD DE MINAS", "facultad_idx": "6", "codigo": "3534", "nombre": "INGENIERÍA DE SISTEMAS E INFORMÁTICA (2023+)", "plan_idx": "13" },
+    { "facultad": "3068 FACULTAD DE MINAS", "facultad_idx": "6", "codigo": "3521", "nombre": "INGENIERÍA ELÉCTRICA", "plan_idx": "14" },
+    { "facultad": "3068 FACULTAD DE MINAS", "facultad_idx": "6", "codigo": "3535", "nombre": "INGENIERÍA ELÉCTRICA (2023+)", "plan_idx": "15" },
+    { "facultad": "3068 FACULTAD DE MINAS", "facultad_idx": "6", "codigo": "3522", "nombre": "INGENIERÍA GEOLÓGICA", "plan_idx": "16" },
+    { "facultad": "3068 FACULTAD DE MINAS", "facultad_idx": "6", "codigo": "3536", "nombre": "INGENIERÍA GEOLÓGICA (2023+)", "plan_idx": "17" },
+    { "facultad": "3068 FACULTAD DE MINAS", "facultad_idx": "6", "codigo": "3523", "nombre": "INGENIERÍA INDUSTRIAL", "plan_idx": "18" },
+    { "facultad": "3068 FACULTAD DE MINAS", "facultad_idx": "6", "codigo": "3537", "nombre": "INGENIERÍA INDUSTRIAL (2023+)", "plan_idx": "19" },
+    { "facultad": "3068 FACULTAD DE MINAS", "facultad_idx": "6", "codigo": "3524", "nombre": "INGENIERÍA MECÁNICA", "plan_idx": "20" },
+    { "facultad": "3068 FACULTAD DE MINAS", "facultad_idx": "6", "codigo": "3538", "nombre": "INGENIERÍA MECÁNICA (2023+)", "plan_idx": "21" },
+    { "facultad": "3068 FACULTAD DE MINAS", "facultad_idx": "6", "codigo": "3525", "nombre": "INGENIERÍA QUÍMICA", "plan_idx": "22" },
+    { "facultad": "3068 FACULTAD DE MINAS", "facultad_idx": "6", "codigo": "3539", "nombre": "INGENIERÍA QUÍMICA (2023+)", "plan_idx": "23" },
+
+    { "facultad": "3050 FACULTAD PAET BOG-MED CIENCIAS", "facultad_idx": "7", "codigo": "2515", "nombre": "FARMACIA", "plan_idx": "0" },
+    { "facultad": "3054 FACULTAD PAET BOG-MED ENFERMERIA", "facultad_idx": "8", "codigo": "2540", "nombre": "ENFERMERÍA", "plan_idx": "0" },
+    { "facultad": "3056 FACULTAD PAET BOG-MED MEDICINA", "facultad_idx": "9", "codigo": "2551", "nombre": "FONOAUDIOLOGÍA", "plan_idx": "0" },
+    { "facultad": "3056 FACULTAD PAET BOG-MED MEDICINA", "facultad_idx": "9", "codigo": "2952", "nombre": "TERAPIA OCUPACIONAL", "plan_idx": "1" },
+
+    { "facultad": "3 SEDE MEDELLÍN", "facultad_idx": "10", "codigo": "3CLE", "nombre": "COMPONENTE ELECTIVO PREGRADO", "plan_idx": "0" },
+    { "facultad": "3 SEDE MEDELLÍN", "facultad_idx": "10", "codigo": "2540", "nombre": "ENFERMERÍA", "plan_idx": "1" },
+    { "facultad": "3 SEDE MEDELLÍN", "facultad_idx": "10", "codigo": "2515", "nombre": "FARMACIA", "plan_idx": "2" },
+    { "facultad": "3 SEDE MEDELLÍN", "facultad_idx": "10", "codigo": "MVIS", "nombre": "PROGRAMA ESPECIAL VISITANTE", "plan_idx": "3" }
+  ]
+}

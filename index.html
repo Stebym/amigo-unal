@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amigo UNAL · Estadísticas SIA, Armador Kairos y Cupos Sede Medellín</title>
+  <meta name="description" content="Amigo UNAL: estadísticas académicas SIA 100% privadas, calculadora de PAPA y PAPI, armador automático de horarios estilo Kairos (hasta 20 materias), catálogo con cupos de Sede Medellín y malla de prerrequisitos." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" id="brandHome" role="button" tabindex="0">
+        <div class="brand-logo" aria-hidden="true">AU</div>
+        <div class="brand-text">
+          <span class="brand-title">Amigo <strong>UNAL</strong></span>
+          <span class="brand-sub">Sede Medellín · 100% Privado y Open Source</span>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" role="tablist" aria-label="Módulos de Amigo UNAL">
+        <button class="nav-tab active" data-tab="stats" role="tab" aria-selected="true">
+          <span class="tab-icon">📊</span>
+          <span>Estadísticas SIA</span>
+        </button>
+        <button class="nav-tab" data-tab="kairos" role="tab" aria-selected="false">
+          <span class="tab-icon">🗓️</span>
+          <span>Armador Kairos</span>
+          <span class="tab-badge" id="kairosCountBadge">0/20</span>
+        </button>
+        <button class="nav-tab" data-tab="catalog" role="tab" aria-selected="false">
+          <span class="tab-icon">📚</span>
+          <span>Catálogo y Cupos</span>
+        </button>
+        <button class="nav-tab" data-tab="prereqs" role="tab" aria-selected="false">
+          <span class="tab-icon">🕸️</span>
+          <span>Malla y Prerrequisitos</span>
+        </button>
+      </nav>
+
+      <div class="topbar-actions">
+        <a
+          class="btn btn-ghost btn-sm"
+          href="https://sia.unal.edu.co/Catalogo/facespublico/public/servicioPublico.jsf?taskflowId=task-flow-AC_CatalogoAsignaturas"
+          target="_blank"
+          rel="noopener noreferrer"
+          title="Abrir Catálogo SIA oficial en otra pestaña"
+        >
+          SIA Oficial ↗
+        </a>
+        <button class="btn btn-icon" id="themeToggleBtn" title="Cambiar tema claro/oscuro" aria-label="Cambiar tema">
+          🌙
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="sync-banner" id="syncBanner">
+    <div class="sync-banner-inner">
+      <span class="sync-dot" id="syncDot"></span>
+      <span id="syncStatusText">Cargando catálogo SIA Sede Medellín...</span>
+      <span class="sync-spacer"></span>
+      <span class="privacy-pill" title="Tu historia académica se procesa solo en tu navegador y nunca se envía a servidores externos">
+        🔒 Tus datos SIA nunca salen de tu navegador
+      </span>
+    </div>
+  </div>
+
+  <main class="main-container">
+    <!-- TAB 1: ESTADÍSTICAS SIA -->
+    <section id="tab-stats" class="tab-panel active" role="tabpanel"></section>
+
+    <!-- TAB 2: ARMADOR DE HORARIOS KAIROS -->
+    <section id="tab-kairos" class="tab-panel" role="tabpanel"></section>
+
+    <!-- TAB 3: CATÁLOGO Y CUPOS SIA SEDE MEDELLÍN -->
+    <section id="tab-catalog" class="tab-panel" role="tabpanel"></section>
+
+    <!-- TAB 4: MALLA CURRICULAR Y PRERREQUISITOS -->
+    <section id="tab-prereqs" class="tab-panel" role="tabpanel"></section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div>
+        <strong>Amigo UNAL</strong> · Hecho para estudiantes de la Universidad Nacional de Colombia (Sede Medellín).
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/Stebym/amigo-unal" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <span>·</span>
+        <a href="https://github.com/Stebym/amigo-unal/actions" target="_blank" rel="noopener noreferrer">GitHub Actions (Bot SIA)</a>
+        <span>·</span>
+        <a href="https://sia.unal.edu.co/Catalogo/facespublico/public/servicioPublico.jsf?taskflowId=task-flow-AC_CatalogoAsignaturas" target="_blank" rel="noopener noreferrer">Catálogo SIA</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast notifications -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <!-- Modal container -->
+  <div id="modalBackdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-dialog" id="modalDialog">
+      <div class="modal-header">
+        <h3 id="modalTitle">Modal</h3>
+        <button class="btn btn-icon" id="modalCloseBtn" aria-label="Cerrar">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
