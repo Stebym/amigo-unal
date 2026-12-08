@@ -38,7 +38,7 @@ class AmigoUnalApp {
   constructor() {
     this.state = {
       activeTab: 'stats',
-      theme: localStorage.getItem(STORAGE_KEYS.theme) || 'dark',
+      theme: localStorage.getItem(STORAGE_KEYS.theme) || 'light',
       metadata: null,
       planes: { planes: [] },
       catalog: { courses: [] },
@@ -83,7 +83,7 @@ class AmigoUnalApp {
   initTheme() {
     document.documentElement.setAttribute('data-theme', this.state.theme);
     const btn = document.getElementById('themeToggleBtn');
-    if (btn) btn.textContent = this.state.theme === 'dark' ? '☀️' : '🌙';
+    if (btn) btn.textContent = this.state.theme === 'dark' ? 'Cuaderno claro' : 'Pizarrón oscuro';
   }
 
   bindGlobalEvents() {
@@ -117,7 +117,6 @@ class AmigoUnalApp {
 
   async loadCatalogData() {
     const statusText = document.getElementById('syncStatusText');
-    const dot = document.getElementById('syncDot');
     try {
       const [metaRes, planesRes, catRes] = await Promise.all([
         fetch('data/metadata.json?v=' + Date.now()),
@@ -131,12 +130,10 @@ class AmigoUnalApp {
       const m = this.state.metadata || {};
       const nCourses = this.state.catalog?.courses?.length || 0;
       const nPlans = this.state.planes?.planes?.length || 0;
-      statusText.innerHTML = `Catálogo <strong>Sede Medellín</strong> activo · <strong>${nPlans}</strong> pregrados · <strong>${nCourses}</strong> asignaturas · Actualizado: <strong>${m.updated_at || 'Local'}</strong> (${m.periodo || 'SIA'})`;
-      dot.classList.remove('warn');
+      statusText.innerHTML = `Catálogo Sede Medellín: <strong>${nPlans}</strong> pregrados, <strong>${nCourses}</strong> asignaturas sincronizadas (${m.periodo || 'SIA'}, corte ${m.updated_at || 'local'})`;
       this.renderActiveTab();
     } catch (err) {
-      statusText.textContent = 'Catálogo local no disponible aún. Puedes usar Estadísticas SIA y pegar materias directo del SIA en Kairos.';
-      dot.classList.add('warn');
+      statusText.textContent = 'Catálogo local no disponible. Puedes usar Estadísticas SIA y pegar materias directo del SIA en Kairos.';
     }
   }
 
@@ -309,7 +306,7 @@ class AmigoUnalApp {
       this.toast('Eliminado de favoritos');
     } else {
       this.state.kairosFavorites.push({ id: schedule.id, stats: schedule.stats });
-      this.toast('Horario guardado en favoritos ★');
+      this.toast('Horario guardado en favoritos');
     }
     saveJson(STORAGE_KEYS.favorites, this.state.kairosFavorites);
     this.renderActiveTab();

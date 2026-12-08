@@ -1,5 +1,5 @@
 /**
- * Amigo UNAL - Malla Curricular y Grafo Interactivo de Prerrequisitos
+ * Amigo UNAL - Malla Curricular y Mapa de Prerrequisitos
  */
 
 function escapeHtml(str) {
@@ -17,16 +17,13 @@ function getPrereqCodes(course) {
     .map((c) => c.toUpperCase());
 }
 
-/**
- * Computes topological levels (0 = no prereqs, 1 = depends on level 0, etc.)
- */
 function computeLevels(planCourses) {
   const byCode = new Map(planCourses.map((c) => [c.code.toUpperCase(), c]));
   const memo = new Map();
 
   function levelOf(code, visiting = new Set()) {
     if (memo.has(code)) return memo.get(code);
-    if (visiting.has(code)) return 0; // guard cycle
+    if (visiting.has(code)) return 0;
     visiting.add(code);
     const c = byCode.get(code);
     if (!c) return 0;
@@ -51,7 +48,6 @@ export function renderPrereqView(container, app) {
   const allPlanes = planes?.planes || [];
   const allCourses = catalog?.courses || [];
 
-  // Default to student's SIA plan if available, else 3506 or first plan
   const activePlanCode =
     selectedPrereqPlan ||
     siaHistory?.meta?.planCode ||
@@ -65,7 +61,6 @@ export function renderPrereqView(container, app) {
   const approvedSet = new Set((siaHistory?.metrics?.approvedCodes || []).map((c) => c.toUpperCase()));
   const levelsMap = computeLevels(planCourses);
 
-  // Build reverse dependency map (unlocks)
   const unlocksMap = new Map();
   for (const c of planCourses) {
     for (const p of getPrereqCodes(c)) {
@@ -74,7 +69,6 @@ export function renderPrereqView(container, app) {
     }
   }
 
-  // Group courses by topological level (or semester hint if present)
   const columns = new Map();
   for (const c of planCourses) {
     const lvl = c.semestre_sugerido ? Number(c.semestre_sugerido) : (levelsMap.get(c.code.toUpperCase()) || 0) + 1;
@@ -83,7 +77,6 @@ export function renderPrereqView(container, app) {
   }
   const sortedLevels = [...columns.keys()].sort((a, b) => a - b);
 
-  // Determine status of each course
   const statusOf = (c) => {
     const code = c.code.toUpperCase();
     if (approvedSet.has(code)) return 'approved';
@@ -114,35 +107,35 @@ export function renderPrereqView(container, app) {
     <div class="card">
       <div class="card-header">
         <div>
-          <h2 class="card-title">🕸️ Malla Curricular y Prerrequisitos</h2>
+          <h1 class="page-title">Malla curricular y prerrequisitos</h1>
           <p class="card-subtitle">
             ${
               siaHistory
-                ? `Cruzado automáticamente con tu Historia Académica (${approvedSet.size} materias aprobadas).`
-                : 'Carga tu Historia Académica en <strong>Estadísticas SIA</strong> para resaltar qué materias ya aprobaste y cuáles desbloqueaste.'
+                ? `Cruzada automáticamente con tu historia académica (${approvedSet.size} asignaturas aprobadas).`
+                : 'Carga tu Historia Académica en Estadísticas SIA para distinguir qué asignaturas ya aprobaste y cuáles están desbloqueadas.'
             }
           </p>
         </div>
         <div class="flex items-center gap-8 wrap">
-          <select id="prereqPlanSelect" style="min-width:260px">
+          <select id="prereqPlanSelect" style="min-width:260px" aria-label="Seleccionar plan de estudios">
             ${allPlanes
               .map(
                 (p) =>
-                  `<option value="${escapeHtml(p.codigo)}" ${p.codigo === activePlanCode ? 'selected' : ''}>${escapeHtml(p.codigo)} · ${escapeHtml(p.nombre)}</option>`
+                  `<option value="${escapeHtml(p.codigo)}" ${p.codigo === activePlanCode ? 'selected' : ''}>${escapeHtml(p.codigo)} ${escapeHtml(p.nombre)}</option>`
               )
               .join('')}
           </select>
-          <button class="btn btn-primary btn-sm" id="sendAvailableToKairosBtn" ${countAvailable === 0 ? 'disabled' : ''}>
-            🚀 Mandar disponibles a Kairos
+          <button type="button" class="btn btn-primary btn-sm" id="sendAvailableToKairosBtn" ${countAvailable === 0 ? 'disabled' : ''}>
+            Enviar disponibles a Kairos
           </button>
         </div>
       </div>
 
-      <div class="flex items-center gap-12 wrap text-xs">
-        <span class="badge badge-green">✅ Aprobadas: ${countApproved}</span>
-        <span class="badge badge-blue">🟢 Disponibles para ver: ${countAvailable}</span>
-        <span class="badge badge-muted">🔒 Bloqueadas por prerrequisitos: ${countLocked}</span>
-        <span class="text-muted">Haz clic en cualquier asignatura para ver qué exige, qué desbloquea y sus cupos en SIA.</span>
+      <div class="meta-list">
+        <span class="badge badge-green">Aprobadas: ${countApproved}</span>
+        <span class="badge badge-blue">Disponibles: ${countAvailable}</span>
+        <span class="badge badge-muted">Bloqueadas: ${countLocked}</span>
+        <span>Selecciona una asignatura para revisar sus requisitos, lo que desbloquea y sus cupos en SIA.</span>
       </div>
     </div>
 
@@ -153,7 +146,7 @@ export function renderPrereqView(container, app) {
             const unlocks = unlocksMap.get(selectedCourse.code.toUpperCase()) || [];
             const openSeats = (selectedCourse.groups || []).reduce((s, g) => s + (g.cupos > 0 ? g.cupos : 0), 0);
             return `
-              <div class="card mt-16" style="border-color:var(--amber)">
+              <div class="card mt-16" style="border-color:var(--ocre)">
                 <div class="flex items-center justify-between wrap gap-12">
                   <div>
                     <div class="flex items-center gap-8 wrap">
@@ -166,19 +159,18 @@ export function renderPrereqView(container, app) {
                       <strong>Prerrequisitos:</strong> ${
                         prereqs.length
                           ? prereqs
-                              .map((p) => `${approvedSet.has(p) ? '✅' : '🔒'} ${p}`)
+                              .map((p) => `${p} (${approvedSet.has(p) ? 'cumplido' : 'pendiente'})`)
                               .join(', ')
-                          : 'Ninguno (abierta)'
-                      }
-                      &nbsp;·&nbsp;
+                          : 'Ninguno'
+                      }.
                       <strong>Desbloquea:</strong> ${
                         unlocks.length ? unlocks.map((u) => `${u.code} ${u.name}`).join(', ') : 'Ninguna en este plan'
-                      }
+                      }.
                     </div>
                   </div>
                   <div class="flex gap-8">
-                    <button class="btn btn-primary btn-sm" id="addSelectedPrereqToKairos">+ Agregar a Kairos</button>
-                    <button class="btn btn-ghost btn-sm" id="clearSelectedPrereq">Cerrar detalle</button>
+                    <button type="button" class="btn btn-primary btn-sm" id="addSelectedPrereqToKairos">Agregar a Kairos</button>
+                    <button type="button" class="btn btn-ghost btn-sm" id="clearSelectedPrereq">Cerrar</button>
                   </div>
                 </div>
               </div>
@@ -191,7 +183,7 @@ export function renderPrereqView(container, app) {
       ${
         sortedLevels.length === 0
           ? `<div class="card empty-state" style="width:100%">
-              Este plan (${escapeHtml(planObj?.nombre || activePlanCode)}) aún no tiene asignaturas sincronizadas en el catálogo local. Ejecuta el bot de GitHub Actions <code>Sync Catálogo SIA</code> para poblar todos los pregrados de Sede Medellín.
+              El plan ${escapeHtml(planObj?.nombre || activePlanCode)} aún no tiene asignaturas sincronizadas localmente. Ejecuta <code>actualizar_catalogo.bat</code> para bajar este plan desde el SIA.
              </div>`
           : sortedLevels
               .map((lvl) => {
@@ -200,25 +192,26 @@ export function renderPrereqView(container, app) {
                   <div class="malla-col">
                     <div class="malla-col-title">
                       <span>Nivel ${lvl}</span>
-                      <span>${list.length} mat.</span>
+                      <span class="mono">${list.length}</span>
                     </div>
                     ${list
                       .map((c) => {
                         const st = statusOf(c);
                         const isHi = highlightedCodes.has(c.code.toUpperCase());
                         const openSeats = (c.groups || []).reduce((s, g) => s + (g.cupos > 0 ? g.cupos : 0), 0);
+                        const stateLabel = st === 'approved' ? 'Aprobada' : st === 'available' ? 'Disponible' : 'Bloqueada';
                         return `
-                          <div class="malla-node ${st} ${isHi ? 'highlighted' : ''}" data-code="${escapeHtml(c.code)}">
+                          <button type="button" class="malla-node ${st} ${isHi ? 'highlighted' : ''}" data-code="${escapeHtml(c.code)}">
                             <div class="flex items-center justify-between gap-8">
                               <span class="mono text-xs text-muted">${escapeHtml(c.code)}</span>
                               <span class="text-xs mono">${c.credits} cr.</span>
                             </div>
-                            <div style="font-weight:700;margin:3px 0;line-height:1.25">${escapeHtml(c.name)}</div>
+                            <div style="font-weight:600;margin:3px 0;line-height:1.25">${escapeHtml(c.name)}</div>
                             <div class="flex items-center justify-between text-xs text-muted">
-                              <span>${st === 'approved' ? '✅ Aprobada' : st === 'available' ? '🟢 Disponible' : '🔒 Bloqueada'}</span>
+                              <span>${stateLabel}</span>
                               <span>${openSeats > 0 ? `${openSeats} cupos` : ''}</span>
                             </div>
-                          </div>
+                          </button>
                         `;
                       })
                       .join('')}

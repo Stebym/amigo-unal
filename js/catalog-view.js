@@ -17,7 +17,7 @@ function formatSessions(sessions) {
   return sessions
     .map((s) => {
       const d = DAYS[typeof s.day === 'number' ? s.day : normalizeDayIndex(s.day)]?.short || '?';
-      return `${d} ${formatHour(s.start)}-${formatHour(s.end)}${s.room ? ` · ${s.room}` : ''}`;
+      return `${d} ${formatHour(s.start)}-${formatHour(s.end)}${s.room ? `, ${s.room}` : ''}`;
     })
     .join('<br/>');
 }
@@ -39,7 +39,6 @@ export function renderCatalogView(container, app) {
     (p) => !catalogFilters.facultad || catalogFilters.facultad === 'ALL' || p.facultad === catalogFilters.facultad
   );
 
-  // Filter courses
   const q = (catalogFilters.query || '').toLowerCase().trim();
   const filtered = courses.filter((c) => {
     if (catalogFilters.facultad && catalogFilters.facultad !== 'ALL') {
@@ -80,42 +79,42 @@ export function renderCatalogView(container, app) {
     <div class="card">
       <div class="card-header">
         <div>
-          <h2 class="card-title">📚 Catálogo SIA · Sede Medellín (Pregrados)</h2>
+          <h1 class="page-title">Catálogo de asignaturas, Sede Medellín</h1>
           <p class="card-subtitle">
-            Sincronizado automáticamente vía GitHub Actions desde <code>sia.unal.edu.co/Catalogo</code>.
-            ${metadata?.updated_at ? `Último corte: <strong>${escapeHtml(metadata.updated_at)}</strong>` : ''}
-            ${metadata?.periodo ? ` · Periodo <strong>${escapeHtml(metadata.periodo)}</strong>` : ''}
+            Datos tomados de <code>sia.unal.edu.co/Catalogo</code>.
+            ${metadata?.updated_at ? `Último corte: <strong>${escapeHtml(metadata.updated_at)}</strong>.` : ''}
+            ${metadata?.periodo ? ` Periodo <strong>${escapeHtml(metadata.periodo)}</strong>.` : ''}
           </p>
         </div>
-        <div class="flex gap-8 wrap">
+        <div class="flex gap-8 wrap items-center">
           <span class="badge badge-blue">${filtered.length} asignaturas</span>
           <span class="badge badge-green">${totalSeatsVisible} cupos abiertos</span>
           <a class="btn btn-secondary btn-sm" href="https://sia.unal.edu.co/Catalogo/facespublico/public/servicioPublico.jsf?taskflowId=task-flow-AC_CatalogoAsignaturas" target="_blank" rel="noopener noreferrer">
-            Abrir Catálogo SIA ↗
+            Consultar en SIA
           </a>
         </div>
       </div>
 
       <div class="catalog-filters">
-        <input type="search" id="catSearch" value="${escapeHtml(catalogFilters.query || '')}" placeholder="Buscar por código, nombre o docente..." />
-        <select id="catFacultad">
-          <option value="ALL">Todas las Facultades (${faculties.length})</option>
+        <input type="search" id="catSearch" value="${escapeHtml(catalogFilters.query || '')}" placeholder="Buscar por código, nombre o docente..." aria-label="Buscar asignatura" />
+        <select id="catFacultad" aria-label="Filtrar por facultad">
+          <option value="ALL">Todas las facultades (${faculties.length})</option>
           ${faculties
             .map(
               (f) => `<option value="${escapeHtml(f)}" ${catalogFilters.facultad === f ? 'selected' : ''}>${escapeHtml(f)}</option>`
             )
             .join('')}
         </select>
-        <select id="catPlan">
-          <option value="ALL">Todos los Planes (${filteredPlanes.length})</option>
+        <select id="catPlan" aria-label="Filtrar por plan de estudios">
+          <option value="ALL">Todos los planes (${filteredPlanes.length})</option>
           ${filteredPlanes
             .map(
               (p) =>
-                `<option value="${escapeHtml(p.codigo)}" ${catalogFilters.plan === p.codigo ? 'selected' : ''}>${escapeHtml(p.codigo)} · ${escapeHtml(p.nombre)}</option>`
+                `<option value="${escapeHtml(p.codigo)}" ${catalogFilters.plan === p.codigo ? 'selected' : ''}>${escapeHtml(p.codigo)} ${escapeHtml(p.nombre)}</option>`
             )
             .join('')}
         </select>
-        <select id="catTypology">
+        <select id="catTypology" aria-label="Filtrar por tipología">
           <option value="ALL">Todas las tipologías</option>
           <option value="FUND. OBLIGATORIA" ${catalogFilters.typology === 'FUND. OBLIGATORIA' ? 'selected' : ''}>Fund. Obligatoria</option>
           <option value="FUND. OPTATIVA" ${catalogFilters.typology === 'FUND. OPTATIVA' ? 'selected' : ''}>Fund. Optativa</option>
@@ -136,7 +135,7 @@ export function renderCatalogView(container, app) {
         slice.length === 0
           ? `<div class="card empty-state">
               No hay asignaturas que coincidan con los filtros actuales.<br/>
-              <span class="text-xs">Si necesitas una materia puntual en tiempo real, también puedes pegarla directo del SIA en la pestaña <strong>Armador Kairos</strong>.</span>
+              <span class="text-xs">Si necesitas una asignatura en tiempo real, puedes pegarla directo desde el SIA en el Armador Kairos.</span>
              </div>`
           : slice
               .map((c) => {
@@ -146,7 +145,7 @@ export function renderCatalogView(container, app) {
                   ? c.prerrequisitos.map((p) => (typeof p === 'string' ? p : `${p.code || ''} ${p.name || ''}`.trim())).join(', ')
                   : '';
                 return `
-                  <div class="course-card">
+                  <article class="course-card">
                     <div class="flex items-center justify-between wrap gap-12">
                       <div>
                         <div class="flex items-center gap-8 wrap">
@@ -156,13 +155,11 @@ export function renderCatalogView(container, app) {
                           ${c.tipologia ? `<span class="badge badge-purple">${escapeHtml(c.tipologia)}</span>` : ''}
                           ${seatBadge(openSeats)}
                         </div>
-                        ${prereqText ? `<div class="text-xs text-muted" style="margin-top:4px">Prerrequisitos: ${escapeHtml(prereqText)}</div>` : ''}
+                        ${prereqText ? `<div class="text-xs text-muted" style="margin-top:5px">Prerrequisitos: ${escapeHtml(prereqText)}</div>` : ''}
                       </div>
-                      <div class="flex gap-8">
-                        <button class="btn ${inKairos ? 'btn-secondary' : 'btn-primary'} btn-sm add-kairos-btn" data-code="${escapeHtml(c.code)}">
-                          ${inKairos ? '✓ En Kairos' : '+ Agregar a Kairos'}
-                        </button>
-                      </div>
+                      <button type="button" class="btn ${inKairos ? 'btn-secondary' : 'btn-primary'} btn-sm add-kairos-btn" data-code="${escapeHtml(c.code)}">
+                        ${inKairos ? 'En Kairos' : 'Agregar a Kairos'}
+                      </button>
                     </div>
 
                     ${
@@ -176,7 +173,7 @@ export function renderCatalogView(container, app) {
                                     <strong>Grupo ${escapeHtml(g.number)}</strong>
                                     ${seatBadge(g.cupos)}
                                   </div>
-                                  <div class="text-xs text-muted" style="margin-bottom:4px">👨‍🏫 ${escapeHtml(g.teacher || 'Docente por asignar')}</div>
+                                  <div class="text-xs text-muted" style="margin-bottom:4px">Docente: ${escapeHtml(g.teacher || 'Por asignar')}</div>
                                   <div class="text-xs mono">${formatSessions(g.sessions)}</div>
                                 </div>
                               `
@@ -185,7 +182,7 @@ export function renderCatalogView(container, app) {
                            </div>`
                         : '<div class="text-xs text-muted" style="margin-top:8px">Sin grupos ofertados en este periodo.</div>'
                     }
-                  </div>
+                  </article>
                 `;
               })
               .join('')
@@ -195,15 +192,14 @@ export function renderCatalogView(container, app) {
     ${
       totalPages > 1
         ? `<div class="flex items-center justify-between mt-16 card" style="padding:12px 16px">
-            <button class="btn btn-secondary btn-sm" id="catPrevPage" ${safePage <= 1 ? 'disabled' : ''}>← Anterior</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="catPrevPage" ${safePage <= 1 ? 'disabled' : ''}>Anterior</button>
             <span class="text-sm mono">Página ${safePage} de ${totalPages} (${filtered.length} resultados)</span>
-            <button class="btn btn-secondary btn-sm" id="catNextPage" ${safePage >= totalPages ? 'disabled' : ''}>Siguiente →</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="catNextPage" ${safePage >= totalPages ? 'disabled' : ''}>Siguiente</button>
            </div>`
         : ''
     }
   `;
 
-  // Wire filters
   const searchEl = container.querySelector('#catSearch');
   let debounceTimer;
   searchEl.addEventListener('input', () => {
@@ -226,13 +222,11 @@ export function renderCatalogView(container, app) {
     app.updateCatalogFilters({ onlySeats: e.target.checked, page: 1 });
   });
 
-  // Pagination
   const prevBtn = container.querySelector('#catPrevPage');
   const nextBtn = container.querySelector('#catNextPage');
   if (prevBtn) prevBtn.addEventListener('click', () => app.updateCatalogFilters({ page: safePage - 1 }));
   if (nextBtn) nextBtn.addEventListener('click', () => app.updateCatalogFilters({ page: safePage + 1 }));
 
-  // Add to Kairos
   container.querySelectorAll('.add-kairos-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
       const course = courses.find((c) => c.code === btn.dataset.code);

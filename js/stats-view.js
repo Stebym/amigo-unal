@@ -1,5 +1,5 @@
 /**
- * Amigo UNAL - Vista de Estadísticas Académicas SIA + Simulador de PAPA/PA/PAPI
+ * Amigo UNAL - Vista de Estadísticas Académicas SIA y Simulador de PAPA, PA y PAPI
  */
 
 import {
@@ -54,61 +54,55 @@ function renderEvolutionChart(timeline) {
   return `
     <div class="chart-box">
       <svg class="chart-svg" viewBox="0 0 ${width} ${height}" role="img" aria-label="Evolución de PA, PAPA y PAPI por semestre">
-        <!-- Grid lines -->
         ${gridYs
           .map((g) => {
             const y = yFor(g);
             const isPass = g === 3;
             return `
               <line x1="${padL}" y1="${y}" x2="${width - padR}" y2="${y}"
-                stroke="${isPass ? 'rgba(239,68,68,0.45)' : 'rgba(148,163,184,0.16)'}"
-                stroke-dasharray="${isPass ? '5 4' : ''}" stroke-width="1" />
-              <text x="${padL - 8}" y="${y + 4}" text-anchor="end" font-size="11" fill="var(--text-dim)">${g.toFixed(1)}</text>
+                stroke="${isPass ? 'var(--ladrillo)' : 'var(--reticula)'}"
+                stroke-dasharray="${isPass ? '5 4' : ''}" stroke-width="${isPass ? '1.3' : '1'}" />
+              <text x="${padL - 8}" y="${y + 4}" text-anchor="end" font-size="11" fill="var(--tinta-suave)">${g.toFixed(1)}</text>
             `;
           })
           .join('')}
 
-        <!-- PAPI Bars / Line -->
-        ${papiLine.d ? `<path d="${papiLine.d}" fill="none" stroke="#f59e0b" stroke-width="2" stroke-dasharray="4 3" opacity="0.9" />` : ''}
-        <!-- PAPA Line -->
-        ${papaLine.d ? `<path d="${papaLine.d}" fill="none" stroke="#3b82f6" stroke-width="2.8" />` : ''}
-        <!-- PA Line -->
-        ${paLine.d ? `<path d="${paLine.d}" fill="none" stroke="#10b981" stroke-width="2.8" />` : ''}
+        ${papiLine.d ? `<path d="${papiLine.d}" fill="none" stroke="var(--ocre)" stroke-width="2" stroke-dasharray="4 3" />` : ''}
+        ${papaLine.d ? `<path d="${papaLine.d}" fill="none" stroke="var(--tinta-azul)" stroke-width="2.6" />` : ''}
+        ${paLine.d ? `<path d="${paLine.d}" fill="none" stroke="var(--bosque)" stroke-width="2.6" />` : ''}
 
-        <!-- Points -->
         ${papiLine.pts
           .map(
             (p) =>
-              `<circle cx="${p[0]}" cy="${p[1]}" r="3.5" fill="#f59e0b"><title>${p[3]} · PAPI: ${p[2].toFixed(2)}</title></circle>`
+              `<circle cx="${p[0]}" cy="${p[1]}" r="3.5" fill="var(--ocre)"><title>${p[3]}, PAPI: ${p[2].toFixed(2)}</title></circle>`
           )
           .join('')}
         ${papaLine.pts
           .map(
             (p) =>
-              `<circle cx="${p[0]}" cy="${p[1]}" r="4.2" fill="#3b82f6" stroke="var(--bg-card)" stroke-width="1.5"><title>${p[3]} · PAPA: ${p[2].toFixed(2)}</title></circle>`
+              `<circle cx="${p[0]}" cy="${p[1]}" r="4.2" fill="var(--tinta-azul)" stroke="var(--hoja)" stroke-width="1.5"><title>${p[3]}, PAPA: ${p[2].toFixed(2)}</title></circle>`
           )
           .join('')}
         ${paLine.pts
           .map(
             (p) =>
-              `<circle cx="${p[0]}" cy="${p[1]}" r="4.2" fill="#10b981" stroke="var(--bg-card)" stroke-width="1.5"><title>${p[3]} · PA: ${p[2].toFixed(2)}</title></circle>`
+              `<circle cx="${p[0]}" cy="${p[1]}" r="4.2" fill="var(--bosque)" stroke="var(--hoja)" stroke-width="1.5"><title>${p[3]}, PA: ${p[2].toFixed(2)}</title></circle>`
           )
           .join('')}
 
-        <!-- X Axis Labels -->
         ${timeline
           .map((t, i) => {
             const x = xFor(i);
-            return `<text x="${x}" y="${height - 16}" text-anchor="middle" font-size="11" fill="var(--text-muted)">${escapeHtml(t.period)}</text>`;
+            return `<text x="${x}" y="${height - 16}" text-anchor="middle" font-size="11" fill="var(--tinta-media)">${escapeHtml(t.period)}</text>`;
           })
           .join('')}
       </svg>
     </div>
-    <div class="flex items-center gap-12 wrap text-xs text-muted" style="margin-top:8px">
-      <span><span style="color:#10b981;font-weight:800">●</span> Promedio Académico (PA)</span>
-      <span><span style="color:#3b82f6;font-weight:800">●</span> P.A.P.A. Acumulado</span>
-      <span><span style="color:#f59e0b;font-weight:800">●</span> P.A.P.I. del Semestre</span>
-      <span><span style="color:#ef4444;font-weight:800">---</span> Nota mínima aprobatoria (3.0)</span>
+    <div class="chart-legend">
+      <span><span class="legend-swatch" style="background-color:var(--bosque)"></span>Promedio Académico (PA)</span>
+      <span><span class="legend-swatch" style="background-color:var(--tinta-azul)"></span>P.A.P.A. acumulado</span>
+      <span><span class="legend-swatch" style="background-color:var(--ocre)"></span>P.A.P.I. del periodo</span>
+      <span><span class="legend-swatch" style="background-color:var(--ladrillo)"></span>Mínimo aprobatorio (3.0)</span>
     </div>
   `;
 }
@@ -118,36 +112,36 @@ export function renderStatsView(container, app) {
 
   if (!siaHistory) {
     container.innerHTML = `
-      <div class="hero-box">
-        <div class="flex items-center justify-between wrap gap-12">
-          <div>
-            <span class="badge badge-green">100% Local · Sin servidores caídos</span>
-            <h1 style="margin:8px 0 4px;font-size:24px;letter-spacing:-0.4px">Estadísticas Académicas del SIA</h1>
-            <p class="card-subtitle">
-              Analiza tu progreso en la UNAL al instante: <strong>PA, P.A.P.A., P.A.P.I.</strong> por semestre, avance porcentual por tipología, historial filtrable y <strong>simulador de notas</strong>. Todo se calcula en tu navegador.
-            </p>
+      <div class="onboarding-sheet">
+        <div class="onboarding-inner">
+          <div class="flex items-center justify-between wrap gap-12">
+            <div>
+              <h1 class="page-title">Registro académico del SIA</h1>
+              <p class="card-subtitle">
+                Calcula PA, P.A.P.A. y P.A.P.I. semestre a semestre, revisa tu avance por tipología y simula notas del próximo periodo sin enviar datos a servidores externos.
+              </p>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="loadSampleHistoryBtn">Cargar ejemplo</button>
           </div>
-          <div class="flex gap-8 wrap">
-            <button class="btn btn-secondary btn-sm" id="loadSampleHistoryBtn">✨ Probar con ejemplo</button>
+
+          <ol class="steps-list">
+            <li class="step-box"><strong>Abre tu historia</strong>Entra a Mi historia académica en el SIA.</li>
+            <li class="step-box"><strong>Selecciona todo</strong>Presiona <code>Ctrl + A</code> sobre la página.</li>
+            <li class="step-box"><strong>Copia el contenido</strong>Presiona <code>Ctrl + C</code> en tu computador.</li>
+            <li class="step-box"><strong>Pega y analiza</strong>Usa <code>Ctrl + V</code> abajo y pulsa Analizar.</li>
+          </ol>
+
+          <textarea
+            id="siaRawInput"
+            class="sia-textarea"
+            aria-label="Texto completo de la Historia Académica del SIA"
+            placeholder="Pega aquí el texto completo de tu Historia Académica del SIA..."
+          ></textarea>
+
+          <div class="flex items-center justify-between wrap gap-12" style="margin-top:14px">
+            <span class="text-xs text-muted">Compatible con SIA V. 4.4.0 en adelante. Los datos permanecen guardados solo en tu navegador.</span>
+            <button type="button" class="btn btn-primary" id="parseSiaBtn">Analizar historia académica</button>
           </div>
-        </div>
-
-        <div class="steps-inline">
-          <div class="step-chip"><strong>Paso 1</strong>Abre "Mi historia académica" en el SIA UNAL.</div>
-          <div class="step-chip"><strong>Paso 2</strong>Presiona <code>Ctrl + A</code> para seleccionar todo.</div>
-          <div class="step-chip"><strong>Paso 3</strong>Presiona <code>Ctrl + C</code> para copiar.</div>
-          <div class="step-chip"><strong>Paso 4</strong>Pega abajo (<code>Ctrl + V</code>) y haz clic en Analizar.</div>
-        </div>
-
-        <textarea
-          id="siaRawInput"
-          class="sia-textarea"
-          placeholder="Pega aquí todo el texto de tu Historia Académica del SIA (Ctrl+A y Ctrl+C)..."
-        ></textarea>
-
-        <div class="flex items-center justify-between wrap gap-12" style="margin-top:12px">
-          <span class="text-xs text-muted">Soporta SIA V. 4.4.0+ (Sede Medellín y todas las sedes UNAL). Se guarda solo en tu <code>localStorage</code>.</span>
-          <button class="btn btn-primary" id="parseSiaBtn">📊 Analizar Historia Académica</button>
         </div>
       </div>
     `;
@@ -157,7 +151,7 @@ export function renderStatsView(container, app) {
       try {
         const parsed = parseSiaHistory(raw);
         app.setSiaHistory(parsed);
-        app.toast(`Historia cargada: ${parsed.courses.length} asignaturas (${parsed.meta.planName || 'Plan UNAL'})`);
+        app.toast(`Historia cargada: ${parsed.courses.length} asignaturas`);
       } catch (err) {
         app.toast(err.message, 'error');
       }
@@ -169,7 +163,7 @@ export function renderStatsView(container, app) {
       try {
         const parsed = parseSiaHistory(sample);
         app.setSiaHistory(parsed);
-        app.toast('Historia de ejemplo cargada (Ingeniería Física - Sede Medellín)');
+        app.toast('Historia de ejemplo cargada para Ingeniería Física');
       } catch (err) {
         app.toast(err.message, 'error');
       }
@@ -179,71 +173,63 @@ export function renderStatsView(container, app) {
 
   const { meta, courses, creditSummary, summaryTotals, metrics } = siaHistory;
   const sim = simulateSemester(siaHistory, simulatorRows);
-
-  // Build typology rows
   const typologyEntries = Object.entries(creditSummary);
   const maxDist = Math.max(1, ...Object.values(metrics.gradeDistribution));
 
   container.innerHTML = `
-    <!-- Plan Header -->
     <div class="card">
       <div class="flex items-center justify-between wrap gap-12">
         <div>
-          <div class="flex items-center gap-8 wrap">
-            <span class="badge badge-green">${escapeHtml(meta.planCode || 'UNAL')}</span>
-            <h2 style="margin:0;font-size:20px">${escapeHtml(meta.planName || 'Historia Académica UNAL')}</h2>
-            ${meta.estado ? `<span class="badge badge-blue">${escapeHtml(meta.estado)}</span>` : ''}
+          <h1 class="page-title">${escapeHtml(meta.planName || 'Historia Académica UNAL')}</h1>
+          <div class="meta-list" style="margin-top:6px">
+            ${meta.planCode ? `<span>Plan <strong class="mono">${escapeHtml(meta.planCode)}</strong></span>` : ''}
+            <span>${escapeHtml(meta.facultad || 'Universidad Nacional de Colombia')}</span>
+            ${meta.estado ? `<span class="badge badge-green">${escapeHtml(meta.estado)}</span>` : ''}
+            ${meta.cupo?.disponibles !== null ? `<span>Cupo disponible: <strong>${meta.cupo.disponibles} créditos</strong></span>` : ''}
+            <span>${metrics.totalPeriods} semestres cursados</span>
           </div>
-          <p class="card-subtitle">
-            ${escapeHtml(meta.facultad || 'Universidad Nacional de Colombia')}
-            ${meta.cupo?.disponibles !== null ? ` · Cupo disponible: <strong>${meta.cupo.disponibles} créditos</strong>` : ''}
-            ${meta.cupo?.adicionales !== null ? ` · Adicionales: ${meta.cupo.adicionales}` : ''}
-            · ${metrics.totalPeriods} semestres cursados
-          </p>
         </div>
         <div class="flex gap-8 wrap">
-          <button class="btn btn-accent btn-sm" id="goPrereqsFromStatsBtn">🕸️ Ver mi Malla</button>
-          <button class="btn btn-secondary btn-sm" id="updateHistoryBtn">🔄 Actualizar SIA</button>
-          <button class="btn btn-danger btn-sm" id="clearHistoryBtn">🗑️ Limpiar</button>
+          <button type="button" class="btn btn-accent btn-sm" id="goPrereqsFromStatsBtn">Ver malla curricular</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="updateHistoryBtn">Actualizar historia</button>
+          <button type="button" class="btn btn-danger btn-sm" id="clearHistoryBtn">Limpiar</button>
         </div>
       </div>
     </div>
 
-    <!-- KPI Row -->
     <div class="grid grid-5 mt-16">
-      <div class="kpi-card" style="--kpi-accent:#10b981">
+      <div class="kpi-card">
         <span class="kpi-label">Promedio Académico (PA)</span>
         <span class="kpi-value">${metrics.pa.toFixed(2)}</span>
         <span class="kpi-sub">${meta.siaPA !== null ? `SIA oficial: ${meta.siaPA.toFixed(1)}` : `${metrics.paCredits} créd. vigentes`}</span>
       </div>
-      <div class="kpi-card" style="--kpi-accent:#3b82f6">
-        <span class="kpi-label">P.A.P.A. Acumulado</span>
+      <div class="kpi-card">
+        <span class="kpi-label">P.A.P.A. acumulado</span>
         <span class="kpi-value">${metrics.papa.toFixed(2)}</span>
         <span class="kpi-sub">${meta.siaPAPA !== null ? `SIA oficial: ${meta.siaPAPA.toFixed(1)}` : `${metrics.papaCredits} créd. calificados`}</span>
       </div>
-      <div class="kpi-card" style="--kpi-accent:#f59e0b">
+      <div class="kpi-card">
         <span class="kpi-label">Último P.A.P.I.</span>
         <span class="kpi-value">${metrics.lastPapi.toFixed(2)}</span>
-        <span class="kpi-sub">Periodo ${escapeHtml(metrics.lastPeriod || '-')}</span>
+        <span class="kpi-sub">Periodo ${escapeHtml(metrics.lastPeriod || 'N/D')}</span>
       </div>
-      <div class="kpi-card" style="--kpi-accent:#8b5cf6">
-        <span class="kpi-label">Avance de Carrera</span>
+      <div class="kpi-card">
+        <span class="kpi-label">Avance de carrera</span>
         <span class="kpi-value">${metrics.avancePct.toFixed(1)}%</span>
-        <span class="kpi-sub">${metrics.totalAprobados} / ${metrics.totalExigidos || '?'} créditos</span>
+        <span class="kpi-sub">${metrics.totalAprobados} de ${metrics.totalExigidos || '?'} créditos</span>
       </div>
-      <div class="kpi-card" style="--kpi-accent:#06b6d4">
-        <span class="kpi-label">Créditos Pendientes</span>
+      <div class="kpi-card">
+        <span class="kpi-label">Créditos pendientes</span>
         <span class="kpi-value">${metrics.totalPendientes}</span>
-        <span class="kpi-sub">Aprobadas: ${metrics.approvedCount} · Reprobadas: ${metrics.failedCount}</span>
+        <span class="kpi-sub">${metrics.approvedCount} aprobadas, ${metrics.failedCount} reprobadas</span>
       </div>
     </div>
 
-    <!-- Evolution + Typology Progress -->
     <div class="grid grid-2 mt-16">
       <div class="card">
         <div class="card-header">
           <div>
-            <h3 class="card-title">📈 Evolución Semestre a Semestre</h3>
+            <h2 class="card-title">Evolución semestre a semestre</h2>
             <p class="card-subtitle">Trayectoria de PA, P.A.P.A. y P.A.P.I. desde ${escapeHtml(metrics.timeline[0]?.period || '')} hasta ${escapeHtml(metrics.lastPeriod || '')}</p>
           </div>
         </div>
@@ -253,8 +239,8 @@ export function renderStatsView(container, app) {
       <div class="card">
         <div class="card-header">
           <div>
-            <h3 class="card-title">🎯 Avance por Tipología</h3>
-            <p class="card-subtitle">Créditos aprobados vs exigidos en tu plan de estudios</p>
+            <h2 class="card-title">Avance por tipología</h2>
+            <p class="card-subtitle">Créditos aprobados frente a los exigidos por el plan de estudios</p>
           </div>
           ${summaryTotals['TOTAL']?.inscritos ? `<span class="badge badge-blue">Inscritos: ${summaryTotals['TOTAL'].inscritos} cr.</span>` : ''}
         </div>
@@ -262,18 +248,18 @@ export function renderStatsView(container, app) {
           ${typologyEntries
             .map(([key, val]) => {
               const pct = val.exigidos > 0 ? Math.min(100, Math.round((val.aprobados / val.exigidos) * 100)) : 100;
-              const color = TYPOLOGY_COLORS[key] || '#10b981';
+              const color = TYPOLOGY_COLORS[key] || 'var(--bosque)';
               return `
                 <div class="progress-row">
                   <div class="progress-row-head">
                     <span>${escapeHtml(TYPOLOGY_LABELS[key] || key)}</span>
                     <span class="mono text-xs">
                       <strong>${val.aprobados}</strong>/${val.exigidos} cr.
-                      ${val.pendientes > 0 ? `<span class="text-muted">(faltan ${val.pendientes})</span>` : `<span style="color:var(--primary)">✓ Completa</span>`}
+                      ${val.pendientes > 0 ? `<span class="text-muted">(faltan ${val.pendientes})</span>` : `<span style="color:var(--bosque)">Completa</span>`}
                     </span>
                   </div>
                   <div class="progress-track">
-                    <div class="progress-fill" style="width:${pct}%;background:${color}"></div>
+                    <div class="progress-fill" style="width:${pct}%;background-color:${color}"></div>
                   </div>
                 </div>
               `;
@@ -283,37 +269,36 @@ export function renderStatsView(container, app) {
       </div>
     </div>
 
-    <!-- PAPA/PAPI Simulator + Grade Distribution -->
     <div class="grid grid-2 mt-16">
       <div class="card">
         <div class="card-header">
           <div>
-            <h3 class="card-title">🧮 Calculadora y Simulador de P.A.P.A. / PA / P.A.P.I.</h3>
-            <p class="card-subtitle">Proyecta tus notas del próximo semestre (si pones el código de una materia reprobada, recalcula tu PA real)</p>
+            <h2 class="card-title">Simulador de P.A.P.A., PA y P.A.P.I.</h2>
+            <p class="card-subtitle">Agrega materias del próximo periodo; si escribes el código de una materia reprobada, recalcula tu PA.</p>
           </div>
           <div class="flex gap-8">
-            <button class="btn btn-secondary btn-xs" id="importKairosToSimBtn" title="Traer materias cargadas en el Armador Kairos">📥 Traer de Kairos</button>
-            <button class="btn btn-primary btn-xs" id="addSimRowBtn">+ Materia</button>
+            <button type="button" class="btn btn-secondary btn-xs" id="importKairosToSimBtn">Traer de Kairos</button>
+            <button type="button" class="btn btn-primary btn-xs" id="addSimRowBtn">Agregar fila</button>
           </div>
         </div>
 
         <div class="grid grid-3" style="margin-bottom:14px">
-          <div class="step-chip">
-            <span class="text-xs text-muted">P.A.P.I. Proyectado</span>
-            <strong style="font-size:20px;color:#f59e0b">${sim.projectedPapi.toFixed(2)}</strong>
-            <span class="text-xs text-muted">${sim.simCredits} créditos sim.</span>
+          <div class="sim-summary-box">
+            <span class="text-xs text-muted">P.A.P.I. proyectado</span>
+            <strong class="mono" style="font-size:21px;color:var(--ocre)">${sim.projectedPapi.toFixed(2)}</strong>
+            <span class="text-xs text-muted">${sim.simCredits} créditos simulados</span>
           </div>
-          <div class="step-chip">
+          <div class="sim-summary-box">
             <span class="text-xs text-muted">Nuevo P.A.P.A.</span>
-            <strong style="font-size:20px;color:#3b82f6">${sim.projectedPapa.toFixed(2)}</strong>
-            <span class="text-xs" style="color:${sim.deltaPapa >= 0 ? 'var(--primary)' : 'var(--danger)'}">
+            <strong class="mono" style="font-size:21px;color:var(--tinta-azul)">${sim.projectedPapa.toFixed(2)}</strong>
+            <span class="text-xs mono" style="color:${sim.deltaPapa >= 0 ? 'var(--bosque)' : 'var(--ladrillo)'}">
               ${sim.deltaPapa >= 0 ? '+' : ''}${sim.deltaPapa.toFixed(3)}
             </span>
           </div>
-          <div class="step-chip">
+          <div class="sim-summary-box">
             <span class="text-xs text-muted">Nuevo PA</span>
-            <strong style="font-size:20px;color:#10b981">${sim.projectedPa.toFixed(2)}</strong>
-            <span class="text-xs" style="color:${sim.deltaPa >= 0 ? 'var(--primary)' : 'var(--danger)'}">
+            <strong class="mono" style="font-size:21px;color:var(--bosque)">${sim.projectedPa.toFixed(2)}</strong>
+            <span class="text-xs mono" style="color:${sim.deltaPa >= 0 ? 'var(--bosque)' : 'var(--ladrillo)'}">
               ${sim.deltaPa >= 0 ? '+' : ''}${sim.deltaPa.toFixed(3)}
             </span>
           </div>
@@ -324,11 +309,11 @@ export function renderStatsView(container, app) {
             .map(
               (row, i) => `
               <div class="sim-row" data-idx="${i}">
-                <input type="text" class="sim-code" value="${escapeHtml(row.code || '')}" placeholder="Código (opc.)" />
-                <input type="text" class="sim-name" value="${escapeHtml(row.name || '')}" placeholder="Nombre asignatura" />
-                <input type="number" class="sim-credits" min="1" max="12" value="${row.credits}" placeholder="Créd." />
-                <input type="number" class="sim-grade" min="0" max="5" step="0.1" value="${row.grade}" placeholder="Nota" />
-                <button class="btn btn-danger btn-xs sim-remove" title="Quitar">✕</button>
+                <input type="text" class="sim-code" value="${escapeHtml(row.code || '')}" placeholder="Código" aria-label="Código asignatura" />
+                <input type="text" class="sim-name" value="${escapeHtml(row.name || '')}" placeholder="Nombre asignatura" aria-label="Nombre asignatura" />
+                <input type="number" class="sim-credits" min="1" max="12" value="${row.credits}" placeholder="Créd." aria-label="Créditos" />
+                <input type="number" class="sim-grade" min="0" max="5" step="0.1" value="${row.grade}" placeholder="Nota" aria-label="Nota proyectada" />
+                <button type="button" class="btn btn-danger btn-xs sim-remove" aria-label="Quitar fila">Quitar</button>
               </div>
             `
             )
@@ -339,8 +324,8 @@ export function renderStatsView(container, app) {
       <div class="card">
         <div class="card-header">
           <div>
-            <h3 class="card-title">🏅 Distribución de Notas y Destacados</h3>
-            <p class="card-subtitle">Resumen de tus asignaturas con calificación numérica</p>
+            <h2 class="card-title">Distribución de notas</h2>
+            <p class="card-subtitle">Conteo de asignaturas con calificación numérica</p>
           </div>
         </div>
         <div>
@@ -348,20 +333,20 @@ export function renderStatsView(container, app) {
             .map(([bucket, count]) => {
               const pct = Math.round((count / maxDist) * 100);
               const color = bucket.startsWith('0.0')
-                ? '#ef4444'
+                ? 'var(--ladrillo)'
                 : bucket.startsWith('3.0')
-                ? '#f59e0b'
+                ? 'var(--ocre)'
                 : bucket.startsWith('3.5')
-                ? '#3b82f6'
-                : '#10b981';
+                ? 'var(--tinta-azul)'
+                : 'var(--bosque)';
               return `
                 <div class="progress-row">
                   <div class="progress-row-head">
                     <span class="mono">${bucket}</span>
-                    <span><strong>${count}</strong> materias</span>
+                    <span><strong>${count}</strong> asignaturas</span>
                   </div>
                   <div class="progress-track">
-                    <div class="progress-fill" style="width:${pct}%;background:${color}"></div>
+                    <div class="progress-fill" style="width:${pct}%;background-color:${color}"></div>
                   </div>
                 </div>
               `;
@@ -369,32 +354,32 @@ export function renderStatsView(container, app) {
             .join('')}
         </div>
         <div class="grid grid-2" style="margin-top:14px">
-          <div class="step-chip">
-            <strong>Mejor nota</strong>
-            ${metrics.bestCourse ? `${escapeHtml(metrics.bestCourse.name)} (<span class="mono">${metrics.bestCourse.grade.toFixed(1)}</span>)` : '-'}
+          <div class="sim-summary-box">
+            <span class="text-xs text-muted">Calificación más alta</span>
+            <strong>${metrics.bestCourse ? `${escapeHtml(metrics.bestCourse.name)} (${metrics.bestCourse.grade.toFixed(1)})` : 'Sin datos'}</strong>
           </div>
-          <div class="step-chip">
-            <strong>Por mejorar / Retomar</strong>
-            ${metrics.worstCourse ? `${escapeHtml(metrics.worstCourse.name)} (<span class="mono">${metrics.worstCourse.grade.toFixed(1)}</span>)` : '-'}
+          <div class="sim-summary-box">
+            <span class="text-xs text-muted">Calificación más baja</span>
+            <strong>${metrics.worstCourse ? `${escapeHtml(metrics.worstCourse.name)} (${metrics.worstCourse.grade.toFixed(1)})` : 'Sin datos'}</strong>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- Searchable History Table -->
     <div class="card mt-16">
       <div class="card-header">
         <div>
-          <h3 class="card-title">📋 Historial Completo de Asignaturas (${courses.length})</h3>
+          <h2 class="card-title">Historial completo de asignaturas</h2>
+          <p class="card-subtitle">${courses.length} registros leídos desde tu historia académica</p>
         </div>
         <div class="flex gap-8 wrap">
-          <input type="search" id="histSearch" placeholder="Buscar por código o nombre..." style="min-width:220px" />
-          <select id="histStatusFilter">
+          <input type="search" id="histSearch" placeholder="Buscar por código o nombre..." style="min-width:220px" aria-label="Buscar asignatura en el historial" />
+          <select id="histStatusFilter" aria-label="Filtrar por estado">
             <option value="ALL">Todos los estados</option>
-            <option value="APROBADA">Solo Aprobadas</option>
-            <option value="REPROBADA">Solo Reprobadas</option>
+            <option value="APROBADA">Solo aprobadas</option>
+            <option value="REPROBADA">Solo reprobadas</option>
           </select>
-          <select id="histTypologyFilter">
+          <select id="histTypologyFilter" aria-label="Filtrar por tipología">
             <option value="ALL">Todas las tipologías</option>
             ${Object.keys(creditSummary)
               .map((k) => `<option value="${escapeHtml(k)}">${escapeHtml(TYPOLOGY_LABELS[k] || k)}</option>`)
@@ -410,7 +395,7 @@ export function renderStatsView(container, app) {
               <th>Periodo</th>
               <th>Código</th>
               <th>Asignatura</th>
-              <th>Créd.</th>
+              <th>Créditos</th>
               <th>Tipología</th>
               <th>Nota</th>
               <th>Estado</th>
@@ -422,7 +407,6 @@ export function renderStatsView(container, app) {
     </div>
   `;
 
-  // Wire top buttons
   container.querySelector('#clearHistoryBtn').addEventListener('click', () => {
     app.clearSiaHistory();
     app.toast('Historia académica eliminada de este navegador');
@@ -432,11 +416,11 @@ export function renderStatsView(container, app) {
     app.openModal(
       'Actualizar Historia Académica SIA',
       `
-        <p class="text-sm text-muted" style="margin-top:0">Pega de nuevo todo el contenido (Ctrl+A y Ctrl+C) de tu Historia Académica en el SIA:</p>
+        <p class="text-sm text-muted" style="margin-top:0">Pega el contenido completo (Ctrl+A y Ctrl+C) de tu Historia Académica en el SIA:</p>
         <textarea id="modalSiaInput" class="sia-textarea" placeholder="Pega aquí tu Historia Académica..."></textarea>
         <div class="flex justify-between items-center" style="margin-top:12px">
-          <span class="text-xs text-muted">Se guarda localmente en tu navegador.</span>
-          <button class="btn btn-primary" id="modalParseSiaBtn">Actualizar</button>
+          <span class="text-xs text-muted">Se almacena únicamente en tu navegador.</span>
+          <button type="button" class="btn btn-primary" id="modalParseSiaBtn">Actualizar</button>
         </div>
       `
     );
@@ -456,7 +440,6 @@ export function renderStatsView(container, app) {
     app.switchTab('prereqs');
   });
 
-  // Wire Simulator
   const syncSimulator = () => {
     const rows = [...container.querySelectorAll('#simRowsContainer .sim-row')].map((el) => ({
       code: el.querySelector('.sim-code').value.trim(),
@@ -491,7 +474,7 @@ export function renderStatsView(container, app) {
       }))
     );
     renderStatsView(container, app);
-    app.toast(`Importadas ${Math.min(active.length, 10)} materias desde Kairos al simulador`);
+    app.toast(`Importadas ${Math.min(active.length, 10)} materias desde Kairos`);
   });
 
   container.querySelectorAll('#simRowsContainer .sim-row').forEach((rowEl) => {
@@ -506,7 +489,6 @@ export function renderStatsView(container, app) {
     });
   });
 
-  // Wire History Table Filter
   const renderTable = () => {
     const q = (container.querySelector('#histSearch').value || '').toLowerCase().trim();
     const st = container.querySelector('#histStatusFilter').value;

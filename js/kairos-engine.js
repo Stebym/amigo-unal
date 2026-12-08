@@ -21,18 +21,18 @@ export const HOUR_END = 22;   // 22:00
 export const MAX_SUBJECTS = 20;
 
 export const KAIROS_PALETTE = [
-  { bg: '#2563eb', soft: 'rgba(37, 99, 235, 0.22)', border: '#60a5fa', text: '#eff6ff' },
-  { bg: '#059669', soft: 'rgba(5, 150, 105, 0.22)', border: '#34d399', text: '#ecfdf5' },
-  { bg: '#7c3aed', soft: 'rgba(124, 58, 237, 0.22)', border: '#a78bfa', text: '#f5f3ff' },
-  { bg: '#d97706', soft: 'rgba(217, 119, 6, 0.22)', border: '#fbbf24', text: '#fffbeb' },
-  { bg: '#db2777', soft: 'rgba(219, 39, 119, 0.22)', border: '#f472b6', text: '#fdf2f8' },
-  { bg: '#0891b2', soft: 'rgba(8, 145, 178, 0.22)', border: '#22d3ee', text: '#ecfeff' },
-  { bg: '#dc2626', soft: 'rgba(220, 38, 38, 0.22)', border: '#f87171', text: '#fef2f2' },
-  { bg: '#4f46e5', soft: 'rgba(79, 70, 229, 0.22)', border: '#818cf8', text: '#eef2ff' },
-  { bg: '#65a30d', soft: 'rgba(101, 163, 13, 0.22)', border: '#a3e635', text: '#f7fee7' },
-  { bg: '#0d9488', soft: 'rgba(13, 148, 136, 0.22)', border: '#2dd4bf', text: '#f0fdfa' },
-  { bg: '#ea580c', soft: 'rgba(234, 88, 12, 0.22)', border: '#fb923c', text: '#fff7ed' },
-  { bg: '#9333ea', soft: 'rgba(147, 51, 234, 0.22)', border: '#c084fc', text: '#faf5ff' },
+  { bg: '#214e34', soft: '#e2ede6', border: '#183a26', text: '#fbfbf8' },
+  { bg: '#1f4e79', soft: '#e3edf6', border: '#173b5c', text: '#fbfbf8' },
+  { bg: '#8a5d10', soft: '#f5ecda', border: '#6c470b', text: '#fbfbf8' },
+  { bg: '#9b3b2c', soft: '#f6e4e1', border: '#7b2c20', text: '#fbfbf8' },
+  { bg: '#5b3f6e', soft: '#ede6f2', border: '#462f56', text: '#fbfbf8' },
+  { bg: '#2b6166', soft: '#e2eff0', border: '#1f494d', text: '#fbfbf8' },
+  { bg: '#734b2f', soft: '#f2e9e2', border: '#593923', text: '#fbfbf8' },
+  { bg: '#3e5430', soft: '#e8efe3', border: '#2e3f23', text: '#fbfbf8' },
+  { bg: '#354969', soft: '#e6ebf2', border: '#273750', text: '#fbfbf8' },
+  { bg: '#7c3a4b', soft: '#f4e5e9', border: '#602b39', text: '#fbfbf8' },
+  { bg: '#4e5b52', soft: '#e8ece9', border: '#3a453e', text: '#fbfbf8' },
+  { bg: '#635327', soft: '#f1ede1', border: '#4c3f1d', text: '#fbfbf8' },
 ];
 
 export function normalizeDayIndex(dayStr) {
